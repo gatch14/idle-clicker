@@ -12,7 +12,10 @@ SHOW_CURSOR = '\x1b[?25h'   # restore cursor on exit
 ALT_ENTER   = '\x1b[?1049h' # enter alternate screen buffer
 ALT_EXIT    = '\x1b[?1049l' # exit alternate screen buffer
 CURSOR_HOME = '\x1b[H'      # move cursor to row 1, col 1
-ERASE_DOWN  = '\x1b[J'      # erase from cursor to end of screen (fixes resize ghost)
+ERASE_DOWN  = '\x1b[J'      # erase from cursor to end of screen
+ERASE_ALL   = '\x1b[2J'    # erase entire screen (used on resize to clear ghost text)
+
+_last_size: tuple[int, int] = (0, 0)
 
 
 def _enable_windows_ansi() -> bool:
@@ -57,10 +60,13 @@ def setup() -> None:
 
 def render(state: GameState) -> None:
     """Overwrite screen in-place. Called every game tick."""
+    global _last_size
     cols, rows = shutil.get_terminal_size(fallback=(80, 24))
+    size = (cols, rows)
+    clear = ERASE_ALL if size != _last_size else ''
+    _last_size = size
     frame = _build_frame(state, cols, rows)
-    # Move to home, write frame, erase remainder (fixes terminal resize ghost)
-    sys.stdout.write(CURSOR_HOME + frame + ERASE_DOWN)
+    sys.stdout.write(clear + CURSOR_HOME + frame + ERASE_DOWN)
     sys.stdout.flush()
 
 
