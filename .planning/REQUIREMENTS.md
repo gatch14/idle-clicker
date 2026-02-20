@@ -7,9 +7,9 @@
 
 ### Core Mechanic
 
-- [ ] **CORE-01**: User can press a key to earn points (click mechanic)
+- [x] **CORE-01**: User can press a key to earn points (click mechanic)
 - [ ] **CORE-02**: User sees current points total displayed in real time
-- [ ] **CORE-03**: User sees current points/sec production rate in real time
+- [x] **CORE-03**: User sees current points/sec production rate in real time
 - [x] **CORE-04**: Large numbers are formatted with K/M/B/T suffixes (e.g. 1.5M instead of 1500000)
 - [ ] **CORE-05**: Terminal display refreshes dynamically without requiring user input (ANSI-based, no flicker)
 
@@ -70,9 +70,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CORE-01 | Phase 1 | Pending |
+| CORE-01 | Phase 1 | Complete |
 | CORE-02 | Phase 1 | Pending |
-| CORE-03 | Phase 1 | Pending |
+| CORE-03 | Phase 1 | Complete |
 | CORE-04 | Phase 1 | Complete (01-01) |
 | CORE-05 | Phase 1 | Pending |
 | GEN-01 | Phase 2 | Pending |

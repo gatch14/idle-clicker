@@ -10,30 +10,31 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 1 of 4 (Core Loop)
-Plan: 1 of 4 in current phase
+Plan: 2 of 4 in current phase
 Status: In progress
-Last activity: 2026-02-20 — Completed 01-01 format_number()
+Last activity: 2026-02-20 — Completed 01-02 GameState + KBHit
 
-Progress: [█░░░░░░░░░] 6%
+Progress: [██░░░░░░░░] 13%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 4 min
-- Total execution time: 0.07 hours
+- Total plans completed: 2
+- Average duration: 7 min
+- Total execution time: 0.22 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-core-loop | 1 | 4 min | 4 min |
+| 01-core-loop | 2 | 13 min | 6.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 4 min
-- Trend: Baseline established
+- Last 5 plans: 4 min, 9 min
+- Trend: Stable
 
 *Updated after each plan completion*
+| Phase 01 P02 | 9 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -47,6 +48,10 @@ Recent decisions affecting current work:
 - [Phase 1]: Store all point accumulators as int — avoids float precision cliff at 10^15+
 - [01-01]: Use stdlib unittest (not pytest) — no pip installs required
 - [01-01]: format_number thresholds are simple comparisons — 999_999 returns '1000.0K' (not rounded to M), intentional per spec
+- [01-02]: tty.setcbreak() chosen over tty.setraw() — preserves Ctrl+C signal handling on POSIX
+- [01-02]: atexit.register(_restore) in KBHit.__init__ ensures terminal cleanup even on uncaught exceptions
+- [Phase 01-02]: tty.setcbreak() chosen over tty.setraw() — preserves Ctrl+C signal handling on POSIX
+- [Phase 01-02]: atexit.register(_restore) in KBHit ensures terminal cleanup even on uncaught exceptions
 
 ### Pending Todos
 
@@ -60,5 +65,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-20
-Stopped at: Completed 01-01-PLAN.md — format_number() utility + tests
+Stopped at: Completed 01-02-PLAN.md — GameState dataclass + KBHit keyboard reader
 Resume file: None
