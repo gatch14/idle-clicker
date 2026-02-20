@@ -29,7 +29,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Large numbers display as K/M/B/T abbreviations rather than raw digits
   4. Terminal refreshes continuously without requiring input and without visible flicker
   5. Game runs with `python game.py` on Windows and Linux/Mac without any pip install
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — format_number() via TDD (K/M/B/T abbreviation, all thresholds tested)
+- [ ] 01-02-PLAN.md — GameState dataclass + KBHit cross-platform non-blocking keyboard reader
+- [ ] 01-03-PLAN.md — renderer.py ANSI flicker-free screen rendering with centering
+- [ ] 01-04-PLAN.md — game.py entry point, fixed-tick game loop, and human-verify checkpoint
 
 ### Phase 2: Generators and Save
 **Goal**: Players can buy generators that earn points automatically, and their progress persists across sessions
@@ -72,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Loop | 0/? | Not started | - |
+| 1. Core Loop | 0/4 | Not started | - |
 | 2. Generators and Save | 0/? | Not started | - |
 | 3. Upgrades and Prestige | 0/? | Not started | - |
 | 4. Offline Progress | 0/? | Not started | - |
