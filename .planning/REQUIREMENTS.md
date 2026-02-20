@@ -1,0 +1,99 @@
+# Requirements: Idle Clicker (Python Terminal)
+
+**Defined:** 2026-02-20
+**Core Value:** Chaque session doit donner envie de revenir — la progression visible crée la boucle addictive.
+
+## v1 Requirements
+
+### Core Mechanic
+
+- [ ] **CORE-01**: User can press a key to earn points (click mechanic)
+- [ ] **CORE-02**: User sees current points total displayed in real time
+- [ ] **CORE-03**: User sees current points/sec production rate in real time
+- [ ] **CORE-04**: Large numbers are formatted with K/M/B/T suffixes (e.g. 1.5M instead of 1500000)
+- [ ] **CORE-05**: Terminal display refreshes dynamically without requiring user input (ANSI-based, no flicker)
+
+### Generators
+
+- [ ] **GEN-01**: Multiple generator types exist, each with exponential cost and a distinct points/sec value
+- [ ] **GEN-02**: User can purchase a generator by pressing its hotkey when they have enough points
+- [ ] **GEN-03**: Generators produce points automatically every game tick
+
+### Upgrades
+
+- [ ] **UPG-01**: User can purchase upgrades that multiply the points earned per click
+- [ ] **UPG-02**: User can purchase upgrades that multiply global generator production
+
+### Prestige
+
+- [ ] **PRES-01**: User can trigger a prestige reset once they surpass a defined point threshold
+- [ ] **PRES-02**: Prestige awards a permanent production multiplier that persists across resets
+- [ ] **PRES-03**: Current prestige count and active multiplier bonus are visible in the UI
+
+### Save / Load
+
+- [ ] **SAVE-01**: Game state is saved automatically when the player closes the game
+- [ ] **SAVE-02**: Game state loads automatically when the game starts
+- [ ] **SAVE-03**: Save file is written atomically (temp file → rename) to prevent JSON corruption
+
+### Offline Progress
+
+- [ ] **OFFL-01**: On load, game calculates points earned while away based on recorded pts/sec and elapsed time
+- [ ] **OFFL-02**: Player sees a one-time summary of offline gains when the game starts after an absence
+
+## v2 Requirements
+
+### Visual Polish
+
+- **VIS-01**: Generator slots are hidden as `[???]` until a discovery threshold is reached (milestone reveals)
+- **VIS-02**: Click combo mechanic — rapid clicks trigger a short burst multiplier
+
+### Retention
+
+- **RETN-01**: Timer-based auto-save (every N minutes) in addition to exit save
+- **RETN-02**: Achievements system with unlock notifications
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Graphical UI (tkinter, pygame) | Violates stdlib-only + simplicity constraint |
+| Multiplayer | Out of scope — solo game |
+| OAuth / accounts / cloud save | Complexity far exceeds value for a local game |
+| Theming / skins | Generic is fine; scope creep risk |
+| Mobile / web port | Separate platform, not v1 |
+| Sound effects | No stdlib audio; would require pip |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| CORE-01 | Phase 1 | Pending |
+| CORE-02 | Phase 1 | Pending |
+| CORE-03 | Phase 1 | Pending |
+| CORE-04 | Phase 1 | Pending |
+| CORE-05 | Phase 1 | Pending |
+| GEN-01 | Phase 2 | Pending |
+| GEN-02 | Phase 2 | Pending |
+| GEN-03 | Phase 2 | Pending |
+| UPG-01 | Phase 3 | Pending |
+| UPG-02 | Phase 3 | Pending |
+| PRES-01 | Phase 4 | Pending |
+| PRES-02 | Phase 4 | Pending |
+| PRES-03 | Phase 4 | Pending |
+| SAVE-01 | Phase 2 | Pending |
+| SAVE-02 | Phase 2 | Pending |
+| SAVE-03 | Phase 2 | Pending |
+| OFFL-01 | Phase 4 | Pending |
+| OFFL-02 | Phase 4 | Pending |
+
+**Coverage:**
+- v1 requirements: 18 total
+- Mapped to phases: 18
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-02-20*
+*Last updated: 2026-02-20 after initial definition*
