@@ -12,7 +12,7 @@ Build a complete terminal idle clicker game in Python stdlib only. The game loop
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Core Loop** - Runnable game loop with click-to-earn, dynamic terminal display, and number formatting
+- [x] **Phase 1: Core Loop** - Runnable game loop with click-to-earn, dynamic terminal display, and number formatting
 - [ ] **Phase 2: Generators and Save** - Auto-producing generators with persistent save/load
 - [ ] **Phase 3: Upgrades and Prestige** - Multiplier upgrades and prestige reset with permanent bonus
 - [ ] **Phase 4: Offline Progress** - Points-while-away calculation and welcome-back summary
@@ -34,8 +34,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 - [x] 01-01-PLAN.md — format_number() via TDD (K/M/B/T abbreviation, all thresholds tested)
 - [x] 01-02-PLAN.md — GameState dataclass + KBHit cross-platform non-blocking keyboard reader
-- [ ] 01-03-PLAN.md — renderer.py ANSI flicker-free screen rendering with centering
-- [ ] 01-04-PLAN.md — game.py entry point, fixed-tick game loop, and human-verify checkpoint
+- [x] 01-03-PLAN.md — renderer.py ANSI flicker-free screen rendering with centering
+- [x] 01-04-PLAN.md — game.py entry point, fixed-tick game loop, and human-verify checkpoint
 
 ### Phase 2: Generators and Save
 **Goal**: Players can buy generators that earn points automatically, and their progress persists across sessions
@@ -78,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Loop | 3/4 | In Progress|  |
+| 1. Core Loop | 4/4 | Complete | 2026-02-20 |
 | 2. Generators and Save | 0/? | Not started | - |
 | 3. Upgrades and Prestige | 0/? | Not started | - |
 | 4. Offline Progress | 0/? | Not started | - |
