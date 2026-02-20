@@ -10,7 +10,7 @@
 - [ ] **CORE-01**: User can press a key to earn points (click mechanic)
 - [ ] **CORE-02**: User sees current points total displayed in real time
 - [ ] **CORE-03**: User sees current points/sec production rate in real time
-- [ ] **CORE-04**: Large numbers are formatted with K/M/B/T suffixes (e.g. 1.5M instead of 1500000)
+- [x] **CORE-04**: Large numbers are formatted with K/M/B/T suffixes (e.g. 1.5M instead of 1500000)
 - [ ] **CORE-05**: Terminal display refreshes dynamically without requiring user input (ANSI-based, no flicker)
 
 ### Generators
@@ -73,7 +73,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CORE-01 | Phase 1 | Pending |
 | CORE-02 | Phase 1 | Pending |
 | CORE-03 | Phase 1 | Pending |
-| CORE-04 | Phase 1 | Pending |
+| CORE-04 | Phase 1 | Complete (01-01) |
 | CORE-05 | Phase 1 | Pending |
 | GEN-01 | Phase 2 | Pending |
 | GEN-02 | Phase 2 | Pending |
@@ -96,4 +96,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 after roadmap creation*
+*Last updated: 2026-02-20 after 01-01 completion (CORE-04 complete)*
