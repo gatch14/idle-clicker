@@ -80,9 +80,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GEN-03 | Phase 2 | Pending |
 | UPG-01 | Phase 3 | Pending |
 | UPG-02 | Phase 3 | Pending |
-| PRES-01 | Phase 4 | Pending |
-| PRES-02 | Phase 4 | Pending |
-| PRES-03 | Phase 4 | Pending |
+| PRES-01 | Phase 3 | Pending |
+| PRES-02 | Phase 3 | Pending |
+| PRES-03 | Phase 3 | Pending |
 | SAVE-01 | Phase 2 | Pending |
 | SAVE-02 | Phase 2 | Pending |
 | SAVE-03 | Phase 2 | Pending |
@@ -96,4 +96,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 after initial definition*
+*Last updated: 2026-02-20 after roadmap creation*

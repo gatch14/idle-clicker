@@ -1,0 +1,78 @@
+# Roadmap: Idle Clicker (Python Terminal)
+
+## Overview
+
+Build a complete terminal idle clicker game in Python stdlib only. The game loop progresses from a runnable shell with click mechanics, through automated generators and persistent saves, to upgrades and a prestige reset system, finishing with offline progress that rewards players for returning. Each phase delivers a playable, verifiable capability.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Core Loop** - Runnable game loop with click-to-earn, dynamic terminal display, and number formatting
+- [ ] **Phase 2: Generators and Save** - Auto-producing generators with persistent save/load
+- [ ] **Phase 3: Upgrades and Prestige** - Multiplier upgrades and prestige reset with permanent bonus
+- [ ] **Phase 4: Offline Progress** - Points-while-away calculation and welcome-back summary
+
+## Phase Details
+
+### Phase 1: Core Loop
+**Goal**: Players can open the game, click to earn points, and see their progress displayed cleanly in a flicker-free terminal
+**Depends on**: Nothing (first phase)
+**Requirements**: CORE-01, CORE-02, CORE-03, CORE-04, CORE-05
+**Success Criteria** (what must be TRUE):
+  1. Player presses a key and immediately sees their point total increase
+  2. Points/sec rate is visible on screen at all times (shows 0 with no generators)
+  3. Large numbers display as K/M/B/T abbreviations rather than raw digits
+  4. Terminal refreshes continuously without requiring input and without visible flicker
+  5. Game runs with `python game.py` on Windows and Linux/Mac without any pip install
+**Plans**: TBD
+
+### Phase 2: Generators and Save
+**Goal**: Players can buy generators that earn points automatically, and their progress persists across sessions
+**Depends on**: Phase 1
+**Requirements**: GEN-01, GEN-02, GEN-03, SAVE-01, SAVE-02, SAVE-03
+**Success Criteria** (what must be TRUE):
+  1. Multiple generator types are available for purchase, each with a distinct hotkey, cost, and pts/sec value
+  2. Generator costs increase exponentially as more are purchased
+  3. Points/sec rate updates in real time as generators are bought
+  4. Game state (points, generators owned) is automatically saved when the player exits
+  5. Game state reloads automatically at next launch — player continues exactly where they left off
+  6. Closing the game with Ctrl+C does not corrupt the save file
+**Plans**: TBD
+
+### Phase 3: Upgrades and Prestige
+**Goal**: Players have meaningful strategic decisions (upgrades) and a long-term reset loop (prestige) that keeps the game worth replaying
+**Depends on**: Phase 2
+**Requirements**: UPG-01, UPG-02, PRES-01, PRES-02, PRES-03
+**Success Criteria** (what must be TRUE):
+  1. Player can purchase upgrades that increase points earned per click
+  2. Player can purchase upgrades that multiply total generator production
+  3. Player can trigger a prestige reset once their total earned points cross the threshold
+  4. After prestige, production starts faster than the first run due to the permanent bonus multiplier
+  5. Current prestige count and active bonus multiplier are visible in the UI at all times
+**Plans**: TBD
+
+### Phase 4: Offline Progress
+**Goal**: Players who return after an absence are rewarded with points they earned while away, creating a reason to come back
+**Depends on**: Phase 3
+**Requirements**: OFFL-01, OFFL-02
+**Success Criteria** (what must be TRUE):
+  1. When the game loads after an absence, it calculates and credits points based on pts/sec rate and elapsed time
+  2. Player sees a one-time message on startup showing how many points they earned while away
+**Plans**: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Core Loop | 0/? | Not started | - |
+| 2. Generators and Save | 0/? | Not started | - |
+| 3. Upgrades and Prestige | 0/? | Not started | - |
+| 4. Offline Progress | 0/? | Not started | - |
