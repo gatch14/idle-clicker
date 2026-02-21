@@ -44,6 +44,7 @@ UPGRADES: tuple = (
 # Prestige constants
 PRESTIGE_THRESHOLD: int = 1_000_000
 PRESTIGE_MULTIPLIER: float = 1.5
+PRESTIGE_HOTKEY: str = 'p'
 
 
 @dataclass

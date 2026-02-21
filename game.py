@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Idle Clicker — Phase 2: Generators and Save.
+"""Idle Clicker — Phase 3: Upgrades and Prestige.
 
 Run with: python game.py
 No external dependencies required.
@@ -10,9 +10,12 @@ import time
 import atexit
 import signal
 
-from state import GameState, GENERATORS, generator_cost, _recalculate_pps
+from state import (GameState, GENERATORS, UPGRADES, PRESTIGE_THRESHOLD, PRESTIGE_HOTKEY,
+                   generator_cost, _recalculate_pps, _recalculate_multipliers,
+                   prestige_reset, prestige_bonus)
 from input import KBHit
 from save import save, load
+from utils import format_number
 import renderer
 
 
@@ -25,9 +28,19 @@ def _handle_input(state: GameState, kb: KBHit) -> None:
     while kb.kbhit():
         ch = kb.getch()
         if ch == ' ':
-            state.points += 1          # 1 point per click
+            state.points += state.click_multiplier
+            state.total_earned += state.click_multiplier
         elif ch in ('q', 'Q'):
             state.running = False
+        elif ch == PRESTIGE_HOTKEY:
+            if state.total_earned >= PRESTIGE_THRESHOLD:
+                prestige_reset(state)
+                state.status_msg = f'Prestige! Bonus: x{prestige_bonus(state.prestige_count):.2f}'
+                state.status_timer = STATUS_DURATION * 3
+            else:
+                needed = PRESTIGE_THRESHOLD - state.total_earned
+                state.status_msg = f'Need {format_number(needed)} more pts to prestige'
+                state.status_timer = STATUS_DURATION
         else:
             # Generator hotkey dispatch
             for i, gen in enumerate(GENERATORS):
@@ -40,6 +53,21 @@ def _handle_input(state: GameState, kb: KBHit) -> None:
                         # Silent success: no message, no flash (per CONTEXT.md)
                     else:
                         state.status_msg   = 'Not enough points'
+                        state.status_timer = STATUS_DURATION
+                    break
+            # Upgrade hotkey dispatch
+            for i, upg in enumerate(UPGRADES):
+                if ch == upg.hotkey:
+                    if state.upgrades_bought[i]:
+                        state.status_msg = 'Already owned'
+                        state.status_timer = STATUS_DURATION
+                    elif state.points >= upg.cost:
+                        state.points -= upg.cost
+                        state.upgrades_bought[i] = True
+                        _recalculate_multipliers(state)
+                        _recalculate_pps(state)
+                    else:
+                        state.status_msg = 'Not enough points'
                         state.status_timer = STATUS_DURATION
                     break
 
@@ -58,7 +86,9 @@ def _game_loop(state: GameState, kb: KBHit) -> None:
             last_tick = now
 
             # Passive income — int cast preserves points-as-int invariant (GEN-03)
-            state.points += int(state.pts_per_sec * TICK_INTERVAL)
+            earned_this_tick = int(state.pts_per_sec * TICK_INTERVAL)
+            state.points += earned_this_tick
+            state.total_earned += earned_this_tick
 
             # Status timer countdown
             if state.status_timer > 0:
