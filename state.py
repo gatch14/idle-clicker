@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from typing import Callable
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,36 @@ PRESTIGE_MULTIPLIER: float = 1.5
 PRESTIGE_HOTKEY: str = 'p'
 
 
+# AchievementDef and ACHIEVEMENTS must be defined BEFORE GameState because
+# GameState.achievements_unlocked default_factory uses len(ACHIEVEMENTS).
+# Lambda predicate bodies reference GameState by name but are evaluated lazily —
+# GameState exists by the time any predicate is called.
+@dataclass(frozen=True)
+class AchievementDef:
+    id: str
+    name: str
+    description: str
+    condition: Callable[['GameState'], bool] = field(compare=False, hash=False)
+
+
+ACHIEVEMENTS: tuple = (
+    AchievementDef('first_click',     'First Click',     'You clicked for the first time!',
+                   lambda s: s.total_earned >= 1),
+    AchievementDef('first_generator', 'First Generator', 'You bought your first generator.',
+                   lambda s: sum(s.owned) >= 1),
+    AchievementDef('ten_generators',  'Mass Production',  'You own 10 generators!',
+                   lambda s: sum(s.owned) >= 10),
+    AchievementDef('first_upgrade',   'Upgrade!',         'You bought your first upgrade.',
+                   lambda s: any(s.upgrades_bought)),
+    AchievementDef('first_prestige',  'Prestige!',        'You completed a prestige reset.',
+                   lambda s: s.prestige_count >= 1),
+    AchievementDef('earn_1k',         'Getting Started',  'Earn 1,000 total points.',
+                   lambda s: s.total_earned >= 1_000),
+    AchievementDef('earn_1m',         'Millionaire',      'Earn 1,000,000 total points.',
+                   lambda s: s.total_earned >= 1_000_000),
+)
+
+
 @dataclass
 class GameState:
     points: int = 0
@@ -61,6 +92,8 @@ class GameState:
     gen_multiplier: float = 1.0
     prestige_count: int = 0
     total_earned: int = 0
+    # Phase 5 fields
+    achievements_unlocked: list = field(default_factory=lambda: [False] * len(ACHIEVEMENTS))
 
 
 def _recalculate_multipliers(state: GameState) -> None:
