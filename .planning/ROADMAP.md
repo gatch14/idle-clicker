@@ -13,7 +13,7 @@ Build a complete terminal idle clicker game in Python stdlib only. The game loop
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Core Loop** - Runnable game loop with click-to-earn, dynamic terminal display, and number formatting
-- [ ] **Phase 2: Generators and Save** - Auto-producing generators with persistent save/load
+- [x] **Phase 2: Generators and Save** - Auto-producing generators with persistent save/load (completed 2026-02-21)
 - [ ] **Phase 3: Upgrades and Prestige** - Multiplier upgrades and prestige reset with permanent bonus
 - [ ] **Phase 4: Offline Progress** - Points-while-away calculation and welcome-back summary
 
@@ -86,6 +86,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Loop | 4/4 | Complete | 2026-02-20 |
-| 2. Generators and Save | 4/5 | In Progress|  |
+| 2. Generators and Save | 5/5 | Complete   | 2026-02-21 |
 | 3. Upgrades and Prestige | 0/? | Not started | - |
 | 4. Offline Progress | 0/? | Not started | - |
