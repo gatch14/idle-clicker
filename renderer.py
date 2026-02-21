@@ -4,7 +4,8 @@ import os
 import ctypes
 
 from utils import format_number
-from state import GameState, GENERATORS, generator_cost
+from state import (GameState, GENERATORS, UPGRADES,
+                   PRESTIGE_THRESHOLD, generator_cost, prestige_bonus)
 
 # ANSI escape sequences
 HIDE_CURSOR = '\x1b[?25l'   # hide cursor during rendering
@@ -54,6 +55,10 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
     line_points = f'Points: {pts_str}'.center(cols)
     line_pps    = f'PTS/SEC: {pps_str}'.center(cols)
 
+    # --- Prestige stats line (PRES-03: always visible even at prestige_count=0) ---
+    bonus = prestige_bonus(state.prestige_count)
+    line_prestige = f'Prestige: {state.prestige_count}  Bonus: x{bonus:.2f}'.center(cols)
+
     # --- Generator rows ---
     gen_header = 'Generators:'.center(cols)
     gen_rows = []
@@ -63,26 +68,48 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
         affordable = state.points >= cost
         gen_rows.append(_format_gen_row(gen, owned, cost, affordable, cols))
 
+    # --- Upgrade section (UPG-01, UPG-02: always 4 rows, bought shows [OWNED]) ---
+    upg_header = 'Upgrades:'.center(cols)
+    upg_rows = []
+    for i, upg in enumerate(UPGRADES):
+        bought = state.upgrades_bought[i]
+        if bought:
+            row = DIM + f'  [{upg.hotkey.upper()}] {upg.name:<16}  [OWNED]' + RESET
+        else:
+            affordable = state.points >= upg.cost
+            style = BOLD if affordable else DIM
+            row = style + f'  [{upg.hotkey.upper()}] {upg.name:<16}  Cost:{format_number(upg.cost):>8}  x{upg.factor:.0f} {upg.kind}' + RESET
+        upg_rows.append(row)
+
+    # --- Prestige trigger row (PRES-03: always visible) ---
+    prestige_available = state.total_earned >= PRESTIGE_THRESHOLD
+    pres_style = BOLD if prestige_available else DIM
+    pres_row = pres_style + f'  [P] Prestige  (need {format_number(PRESTIGE_THRESHOLD)} earned)' + RESET
+
     # --- Status message (brief "Not enough points" etc.) ---
     status_line = state.status_msg.center(cols) if state.status_msg else ''
 
     # --- Footer ---
-    hotkey_hints = '  '.join(f'[{g.hotkey.upper()}] Buy {g.name}' for g in GENERATORS)
-    footer = f'[SPACE] Click  [Q] Quit  |  {hotkey_hints}'.center(cols)
+    upg_hints = '  '.join(f'[{u.hotkey.upper()}] {u.name}' for u in UPGRADES)
+    gen_hints = '  '.join(f'[{g.hotkey.upper()}] Buy {g.name}' for g in GENERATORS)
+    footer = f'[SPACE] Click  [Q] Quit  [P] Prestige  |  {gen_hints}  |  {upg_hints}'.center(cols)
 
     # --- Assemble lines list (for dynamic height calculation) ---
-    lines = []
-    lines.append(line_points)
-    lines.append(line_pps)
-    lines.append('')                        # blank separator
-    lines.append(gen_header)
-    lines.extend(gen_rows)
-    if status_line:
-        lines.append(status_line)
-    else:
-        lines.append('')                    # placeholder keeps height stable
-    lines.append('')                        # blank before footer
-    lines.append(footer)
+    lines = [
+        line_points,
+        line_pps,
+        line_prestige,        # PRES-03
+        '',
+        gen_header,
+        *gen_rows,
+        '',
+        upg_header,           # UPG-01, UPG-02
+        *upg_rows,
+        pres_row,             # PRES-01 trigger hint
+        status_line if status_line else '',   # height-stable placeholder
+        '',
+        footer,
+    ]
 
     content_height = len(lines)
     top_pad = max(0, (rows - content_height) // 2)
