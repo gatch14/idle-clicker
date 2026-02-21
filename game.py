@@ -75,6 +75,7 @@ def _handle_input(state: GameState, kb: KBHit) -> None:
 def _game_loop(state: GameState, kb: KBHit) -> None:
     """Run until state.running is False."""
     last_tick = time.perf_counter()
+    partial_points = 0.0  # Fractional accumulator — prevents low pps rounding to 0 per tick
 
     while state.running:
         # --- Input (always — not gated by tick) ---
@@ -85,8 +86,10 @@ def _game_loop(state: GameState, kb: KBHit) -> None:
         if now - last_tick >= TICK_INTERVAL:
             last_tick = now
 
-            # Passive income — int cast preserves points-as-int invariant (GEN-03)
-            earned_this_tick = int(state.pts_per_sec * TICK_INTERVAL)
+            # Passive income — accumulate fractions so low pps (e.g. 0.1) still earns over time
+            partial_points += state.pts_per_sec * TICK_INTERVAL
+            earned_this_tick = int(partial_points)
+            partial_points -= earned_this_tick
             state.points += earned_this_tick
             state.total_earned += earned_this_tick
 
