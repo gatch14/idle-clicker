@@ -101,7 +101,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 **Goal:** Players earn milestone achievements that unlock with status bar notifications and persist across sessions, rewarding progression and creating reasons to keep playing
 **Depends on:** Phase 4
 **Requirements:** RETN-02
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 
 Plans:
 - [ ] 05-01-PLAN.md — AchievementDef + ACHIEVEMENTS (7 entries) + GameState.achievements_unlocked via TDD

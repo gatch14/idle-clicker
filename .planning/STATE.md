@@ -5,14 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-02-20)
 
 **Core value:** Chaque session doit donner envie de revenir — la progression visible (points/sec, upgrades, prestige) crée la boucle addictive.
-**Current focus:** Phase 4 - Offline Progress
+**Current focus:** Phase 5 - Achievements
 
 ## Current Position
 
-Phase: 3 of 6 (Upgrades and Prestige) — COMPLETE
-Plan: 4 of 4 in current phase — COMPLETE
-Status: Phase 3 complete — human play-test approved all 5 success criteria; passive income fractional accumulator bug fix applied (commit 1b6a02c)
-Last activity: 2026-02-21 — Completed 03-04 human-verify — all Phase 3 success criteria confirmed, passive income bug fixed
+Phase: 5 of 6 (Achievements) — In Progress
+Plan: 1 of 3 in current phase — COMPLETE
+Status: Phase 5 Plan 01 complete — AchievementDef frozen dataclass, ACHIEVEMENTS tuple (7 entries), GameState.achievements_unlocked field; 21 TDD tests pass, 0 regressions
+Last activity: 2026-02-21 — Completed 05-01 TDD plan — AchievementDef + ACHIEVEMENTS + GameState.achievements_unlocked
 
 Progress: [██████████████] 75%
 
@@ -48,6 +48,7 @@ Progress: [██████████████] 75%
 | Phase 03-upgrades-and-prestige P03 | 3 | 1 task | 1 file |
 | Phase 03-upgrades-and-prestige P02 | 2 | 2 tasks | 3 files |
 | Phase 03-upgrades-and-prestige P04 | 5 | 1 task (human-verify) | 1 file |
+| Phase 05-achievements P01 | 2 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,9 @@ Recent decisions affecting current work:
 - [Phase 03-02]: _recalculate_multipliers must precede _recalculate_pps in load() — gen_multiplier required before pps formula runs
 - [03-04]: int(pps * TICK_INTERVAL) truncation replaced with fractional accumulator in game.py — prevents silent zeroing of passive income at low pps values (e.g. 0.10 pps * 0.05s = 0.005, previously truncated to 0)
 - [03-04]: PRESTIGE_THRESHOLD = 1,000,000 confirmed by play-test — no balance adjustment needed
+- [Phase 05-achievements]: AchievementDef uses field(compare=False, hash=False) on condition — callable excluded from __eq__/__hash__ to avoid unhashable type errors on frozen dataclass
+- [Phase 05-achievements]: ACHIEVEMENTS defined before GameState — GameState.achievements_unlocked default_factory needs len(ACHIEVEMENTS) at class-definition time (same constraint as UPGRADES)
+- [Phase 05-achievements]: Lambda predicate bodies evaluated lazily — lambdas referencing GameState fields defined before GameState class are safe because GameState exists by first call time
 
 ### Roadmap Evolution
 
@@ -112,5 +116,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-21
-Stopped at: Completed 03-04-PLAN.md — human-verify Phase 3 end-to-end; all 5 success criteria approved; passive income bug fixed (1 task, 1 file)
+Stopped at: Completed 05-01-PLAN.md — AchievementDef, ACHIEVEMENTS (7 entries), GameState.achievements_unlocked; TDD 21 tests pass (2 tasks, 2 files)
 Resume file: None
