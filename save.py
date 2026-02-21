@@ -1,15 +1,16 @@
 """save.py — Atomic JSON persistence for idle clicker game state.
 
 save(state): write points + owned + prestige_count + upgrades_bought + total_earned
-             to savegame.json using temp-file + os.replace().
+             + achievements_unlocked to savegame.json using temp-file + os.replace().
 load():       read savegame.json; return fresh GameState() if absent or corrupted.
 
 Persisted fields:
-  points          — current point total
-  owned           — list of generator owned counts
-  prestige_count  — number of prestige resets performed (Phase 3)
-  upgrades_bought — list of booleans, one per upgrade (Phase 3)
-  total_earned    — cumulative points earned this prestige run (Phase 3)
+  points               — current point total
+  owned                — list of generator owned counts
+  prestige_count       — number of prestige resets performed (Phase 3)
+  upgrades_bought      — list of booleans, one per upgrade (Phase 3)
+  total_earned         — cumulative points earned this prestige run (Phase 3)
+  achievements_unlocked — list of booleans, one per achievement (Phase 5)
 
 Derived fields intentionally NOT saved:
   pts_per_sec     — derived from owned + gen_multiplier + prestige_count; recalculated on load
@@ -24,7 +25,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from state import (GameState, GENERATORS, UPGRADES,
+from state import (GameState, GENERATORS, UPGRADES, ACHIEVEMENTS,
                    _recalculate_pps, _recalculate_multipliers)
 
 SAVE_PATH = Path(__file__).parent / 'savegame.json'
@@ -42,6 +43,7 @@ def save(state: GameState) -> None:
         'prestige_count': state.prestige_count,
         'upgrades_bought': state.upgrades_bought,
         'total_earned': state.total_earned,
+        'achievements_unlocked': state.achievements_unlocked,
     }
     payload = json.dumps(data, indent=2)
 
@@ -62,6 +64,19 @@ def save(state: GameState) -> None:
         raise
 
 
+def _sync_achievements(state: GameState) -> None:
+    """Silently mark achievements already satisfied on load. No status notifications.
+
+    Handles two cases:
+    - New achievements added after a save was made (save missing new indices).
+    - Backward-compat load where achievements_unlocked was not in the save at all.
+    Does NOT set status_msg — notifications only fire in the live game loop.
+    """
+    for i, ach in enumerate(ACHIEVEMENTS):
+        if not state.achievements_unlocked[i] and ach.condition(state):
+            state.achievements_unlocked[i] = True
+
+
 def load() -> GameState:
     """Load saved state, or return fresh GameState if save absent or corrupted.
 
@@ -80,15 +95,20 @@ def load() -> GameState:
             data = json.load(f)
         n = len(GENERATORS)
         n_upgs = len(UPGRADES)
+        n_ach = len(ACHIEVEMENTS)
+        raw_ach = [bool(x) for x in data.get('achievements_unlocked', [])]
+        achievements_unlocked = (raw_ach + [False] * n_ach)[:n_ach]
         state = GameState(
             points=int(data.get('points', 0)),
             owned=[int(x) for x in data.get('owned', [0] * n)][:n],
             prestige_count=int(data.get('prestige_count', 0)),
             upgrades_bought=[bool(x) for x in data.get('upgrades_bought', [False] * n_upgs)][:n_upgs],
             total_earned=int(data.get('total_earned', 0)),
+            achievements_unlocked=achievements_unlocked,
         )
         _recalculate_multipliers(state)   # MUST be before _recalculate_pps
         _recalculate_pps(state)           # depends on gen_multiplier set above
+        _sync_achievements(state)         # silent catch-up for new achievements
         return state
     except (json.JSONDecodeError, KeyError, TypeError, ValueError):
         # Corrupted or schema-mismatched save: start fresh silently
