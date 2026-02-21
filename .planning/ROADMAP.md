@@ -98,12 +98,15 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 ### Phase 5: Achievements
 
-**Goal:** [To be planned]
+**Goal:** Players earn milestone achievements that unlock with status bar notifications and persist across sessions, rewarding progression and creating reasons to keep playing
 **Depends on:** Phase 4
-**Plans:** 3/4 plans executed
+**Requirements:** RETN-02
+**Plans:** 3 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 5 to break down)
+- [ ] 05-01-PLAN.md — AchievementDef + ACHIEVEMENTS (7 entries) + GameState.achievements_unlocked via TDD
+- [ ] 05-02-PLAN.md — game.py _check_achievements tick wiring + save.py persistence + renderer.py counter display
+- [ ] 05-03-PLAN.md — human-verify Phase 5 end-to-end (achievements, notifications, persistence)
 
 ### Phase 6: Prestige Shop and Generator Tiers
 
