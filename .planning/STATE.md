@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-20)
 
 **Core value:** Chaque session doit donner envie de revenir — la progression visible (points/sec, upgrades, prestige) crée la boucle addictive.
-**Current focus:** Phase 2 - Generators and Save
+**Current focus:** Phase 3 - Upgrades and Prestige
 
 ## Current Position
 
-Phase: 2 of 4 (Generators and Save) — COMPLETE
-Plan: 5 of 5 in current phase — COMPLETE
-Status: Phase 2 complete, ready for Phase 3
-Last activity: 2026-02-21 — Completed 02-05 human play-test verification — all 6 Phase 2 success criteria confirmed
+Phase: 3 of 6 (Upgrades and Prestige) — IN PROGRESS
+Plan: 1 of 4 in current phase — COMPLETE
+Status: Phase 3 Plan 1 complete — state layer (UpgradeDef, UPGRADES, prestige logic) tested and implemented
+Last activity: 2026-02-21 — Completed 03-01 TDD state layer — 45 tests passing, zero regressions
 
-Progress: [██████████░░] 55%
+Progress: [████████████░░] 62%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 3.4 min
-- Total execution time: 0.40 hours
+- Total plans completed: 8
+- Average duration: 3.1 min
+- Total execution time: 0.42 hours
 
 **By Phase:**
 
@@ -29,9 +29,10 @@ Progress: [██████████░░] 55%
 |-------|-------|-------|----------|
 | 01-core-loop | 4 | 21 min | 5.25 min |
 | 02-generators-and-save | 4 | 5 min | 1.25 min |
+| 03-upgrades-and-prestige | 1 | 2 min | 2.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 5 min, 2 min, 1 min, 2 min
+- Last 5 plans: 5 min, 2 min, 1 min, 2 min, 2 min
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -43,6 +44,7 @@ Progress: [██████████░░] 55%
 | Phase 02-generators-and-save P03 | 1 | 1 task | 1 file |
 | Phase 02-generators-and-save P04 | 2 | 1 task | 1 file |
 | Phase 02-generators-and-save P05 | 5 | 1 task (human-verify) | 0 files |
+| Phase 03-upgrades-and-prestige P01 | 2 | 3 tasks (TDD) | 2 files |
 
 ## Accumulated Context
 
@@ -77,6 +79,17 @@ Recent decisions affecting current work:
 - [02-04]: int(pts_per_sec * TICK_INTERVAL) preserves points-as-int invariant — no float accumulation
 - [02-04]: Generator hotkeys in else-branch — SPACE/Q take priority; break after match prevents double-dispatch
 - [02-04]: save() NOT called inside _game_loop — only on exit via _cleanup() (avoids disk I/O every tick)
+- [03-01]: UpgradeDef is a frozen dataclass — immutable config, consistent with GeneratorDef pattern
+- [03-01]: Hotkeys z/x/c/v chosen — no conflicts with generators (a/s/d) or game keys (q/space)
+- [03-01]: click_multiplier stored as int via int() cast — always a power of 2, matches plan spec
+- [03-01]: Prestige bonus applied in _recalculate_pps only (not _recalculate_multipliers) — avoids double-application (Pitfall 4 from RESEARCH.md)
+- [03-01]: prestige_reset calls _recalculate_pps at end — ensures pts_per_sec is consistent on return
+- [03-01]: UPGRADES defined before GameState at module level — required since GameState.upgrades_bought default_factory references len(UPGRADES)
+
+### Roadmap Evolution
+
+- Phase 5 added: Achievements
+- Phase 6 added: Prestige Shop and Generator Tiers
 
 ### Pending Todos
 
@@ -89,5 +102,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-21
-Stopped at: Completed 02-05-PLAN.md — Phase 2 human play-test verification complete, all 6 criteria approved
+Stopped at: Completed 03-01-PLAN.md — Phase 3 Plan 1 TDD state layer: UpgradeDef/UPGRADES/prestige logic (45 tests, 67 total passing)
 Resume file: None

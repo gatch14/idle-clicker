@@ -78,10 +78,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GEN-01 | Phase 2 | Complete |
 | GEN-02 | Phase 2 | Complete |
 | GEN-03 | Phase 2 | Complete |
-| UPG-01 | Phase 3 | Pending |
-| UPG-02 | Phase 3 | Pending |
-| PRES-01 | Phase 3 | Pending |
-| PRES-02 | Phase 3 | Pending |
+| UPG-01 | Phase 3 | In progress (state layer: 03-01) |
+| UPG-02 | Phase 3 | In progress (state layer: 03-01) |
+| PRES-01 | Phase 3 | In progress (state layer: 03-01) |
+| PRES-02 | Phase 3 | In progress (state layer: 03-01) |
 | PRES-03 | Phase 3 | Pending |
 | SAVE-01 | Phase 2 | Complete |
 | SAVE-02 | Phase 2 | Complete |
@@ -96,4 +96,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-20 after 01-01 completion (CORE-04 complete)*
+*Last updated: 2026-02-21 after 03-01 completion (UPG-01/02, PRES-01/02 state layer done)*

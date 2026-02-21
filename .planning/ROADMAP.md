@@ -70,7 +70,7 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — UpgradeDef, UPGRADES, GameState Phase 3 fields, _recalculate_multipliers, prestige_reset via TDD
+- [x] 03-01-PLAN.md — UpgradeDef, UPGRADES, GameState Phase 3 fields, _recalculate_multipliers, prestige_reset via TDD
 - [ ] 03-02-PLAN.md — game.py upgrade/prestige handlers + total_earned tracking; save.py backward-compat schema
 - [ ] 03-03-PLAN.md — renderer.py prestige stats row, upgrade section, prestige trigger row
 - [ ] 03-04-PLAN.md — human-verify Phase 3 end-to-end (upgrades, prestige loop, UI, persistence)
@@ -93,7 +93,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Core Loop | 4/4 | Complete | 2026-02-20 |
 | 2. Generators and Save | 5/5 | Complete   | 2026-02-21 |
-| 3. Upgrades and Prestige | 0/? | Not started | - |
+| 3. Upgrades and Prestige | 1/4 | In progress | - |
 | 4. Offline Progress | 0/? | Not started | - |
 
 ### Phase 5: Achievements
