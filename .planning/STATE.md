@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 2 of 4 (Generators and Save)
-Plan: 3 of 4 in current phase — COMPLETE
+Plan: 4 of 4 in current phase — COMPLETE
 Status: In progress
-Last activity: 2026-02-21 — Completed 02-03 renderer extended with generator shop, affordability highlight, dynamic height
+Last activity: 2026-02-21 — Completed 02-04 game.py Phase 2 wiring — generator purchase, passive income, save/load
 
-Progress: [██████░░░░] 37%
+Progress: [████████░░] 50%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 3.8 min
-- Total execution time: 0.38 hours
+- Total plans completed: 7
+- Average duration: 3.4 min
+- Total execution time: 0.40 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-core-loop | 4 | 21 min | 5.25 min |
-| 02-generators-and-save | 3 | 3 min | 1 min |
+| 02-generators-and-save | 4 | 5 min | 1.25 min |
 
 **Recent Trend:**
-- Last 5 plans: 9 min, 3 min, 5 min, 2 min, 1 min
+- Last 5 plans: 3 min, 5 min, 2 min, 1 min, 2 min
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -41,6 +41,7 @@ Progress: [██████░░░░] 37%
 | Phase 02 P01 | 2 | 1 task (TDD) | 2 files |
 | Phase 02-generators-and-save P02 | 1 | 1 tasks | 1 files |
 | Phase 02-generators-and-save P03 | 1 | 1 task | 1 file |
+| Phase 02-generators-and-save P04 | 2 | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -70,6 +71,11 @@ Recent decisions affecting current work:
 - [02-03]: RESET appended to every styled row — prevents style bleed into adjacent rows and footer (RESEARCH.md Pitfall 3)
 - [02-03]: content_height = len(lines) not hardcoded — handles dynamic content correctly on resize (RESEARCH.md Pitfall 4)
 - [02-03]: Empty-string placeholder for status_line when no status_msg — keeps frame height stable, prevents layout jump
+- [02-04]: save(state) is FIRST call in _cleanup() — before renderer.cleanup() and kb._restore() so terminal alive during write
+- [02-04]: STATUS_DURATION = 20 ticks = 1 second at 20 Hz — brief enough not to annoy, long enough to read
+- [02-04]: int(pts_per_sec * TICK_INTERVAL) preserves points-as-int invariant — no float accumulation
+- [02-04]: Generator hotkeys in else-branch — SPACE/Q take priority; break after match prevents double-dispatch
+- [02-04]: save() NOT called inside _game_loop — only on exit via _cleanup() (avoids disk I/O every tick)
 
 ### Pending Todos
 
@@ -82,5 +88,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-21
-Stopped at: Completed 02-03-PLAN.md — renderer extended with generator shop, affordability highlight, dynamic content height
+Stopped at: Completed 02-04-PLAN.md — game.py Phase 2 wiring complete (generator purchase, passive income, save/load)
 Resume file: None
