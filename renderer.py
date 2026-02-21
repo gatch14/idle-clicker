@@ -59,6 +59,11 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
     bonus = prestige_bonus(state.prestige_count)
     line_prestige = f'Prestige: {state.prestige_count}  Bonus: x{bonus:.2f}'.center(cols)
 
+    # --- Achievements counter (RETN-02: always visible, shows N/M count) ---
+    ach_count = sum(state.achievements_unlocked)
+    ach_total = len(state.achievements_unlocked)
+    line_achievements = f'Achievements: {ach_count}/{ach_total}'.center(cols)
+
     # --- Generator rows ---
     gen_header = 'Generators:'.center(cols)
     gen_rows = []
@@ -99,6 +104,7 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
         line_points,
         line_pps,
         line_prestige,        # PRES-03
+        line_achievements,    # RETN-02: always visible, shows N/M count
         '',
         gen_header,
         *gen_rows,
