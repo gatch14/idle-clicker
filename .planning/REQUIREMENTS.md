@@ -21,14 +21,14 @@
 
 ### Upgrades
 
-- [ ] **UPG-01**: User can purchase upgrades that multiply the points earned per click
-- [ ] **UPG-02**: User can purchase upgrades that multiply global generator production
+- [x] **UPG-01**: User can purchase upgrades that multiply the points earned per click
+- [x] **UPG-02**: User can purchase upgrades that multiply global generator production
 
 ### Prestige
 
-- [ ] **PRES-01**: User can trigger a prestige reset once they surpass a defined point threshold
-- [ ] **PRES-02**: Prestige awards a permanent production multiplier that persists across resets
-- [ ] **PRES-03**: Current prestige count and active multiplier bonus are visible in the UI
+- [x] **PRES-01**: User can trigger a prestige reset once they surpass a defined point threshold
+- [x] **PRES-02**: Prestige awards a permanent production multiplier that persists across resets
+- [x] **PRES-03**: Current prestige count and active multiplier bonus are visible in the UI
 
 ### Save / Load
 
@@ -78,11 +78,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GEN-01 | Phase 2 | Complete |
 | GEN-02 | Phase 2 | Complete |
 | GEN-03 | Phase 2 | Complete |
-| UPG-01 | Phase 3 | In progress (state layer: 03-01) |
-| UPG-02 | Phase 3 | In progress (state layer: 03-01) |
+| UPG-01 | Phase 3 | Complete (03-01 state + 03-03 UI) |
+| UPG-02 | Phase 3 | Complete (03-01 state + 03-03 UI) |
 | PRES-01 | Phase 3 | In progress (state layer: 03-01) |
 | PRES-02 | Phase 3 | In progress (state layer: 03-01) |
-| PRES-03 | Phase 3 | Pending |
+| PRES-03 | Phase 3 | Complete (03-03 renderer UI) |
 | SAVE-01 | Phase 2 | Complete |
 | SAVE-02 | Phase 2 | Complete |
 | SAVE-03 | Phase 2 | Complete |
@@ -96,4 +96,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-21 after 03-01 completion (UPG-01/02, PRES-01/02 state layer done)*
+*Last updated: 2026-02-21 after 03-03 completion (PRES-03 done; UPG-01/02 UI done; PRES-01/02 game loop pending 03-02)*

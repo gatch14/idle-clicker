@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 3 of 6 (Upgrades and Prestige) — IN PROGRESS
-Plan: 1 of 4 in current phase — COMPLETE
-Status: Phase 3 Plan 1 complete — state layer (UpgradeDef, UPGRADES, prestige logic) tested and implemented
-Last activity: 2026-02-21 — Completed 03-01 TDD state layer — 45 tests passing, zero regressions
+Plan: 3 of 4 in current phase — COMPLETE
+Status: Phase 3 Plan 3 complete — renderer extended with prestige stats, upgrade section (BOLD/DIM affordability), and prestige trigger row; frame height stable at 28 lines
+Last activity: 2026-02-21 — Completed 03-03 renderer UI — prestige stats, upgrade section, prestige trigger row with stable frame height
 
-Progress: [████████████░░] 62%
+Progress: [█████████████░] 69%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 3.1 min
-- Total execution time: 0.42 hours
+- Total plans completed: 9
+- Average duration: 3.0 min
+- Total execution time: 0.45 hours
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [████████████░░] 62%
 |-------|-------|-------|----------|
 | 01-core-loop | 4 | 21 min | 5.25 min |
 | 02-generators-and-save | 4 | 5 min | 1.25 min |
-| 03-upgrades-and-prestige | 1 | 2 min | 2.0 min |
+| 03-upgrades-and-prestige | 3 | 7 min | 2.33 min |
 
 **Recent Trend:**
-- Last 5 plans: 5 min, 2 min, 1 min, 2 min, 2 min
+- Last 5 plans: 2 min, 1 min, 2 min, 2 min, 3 min
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -45,6 +45,8 @@ Progress: [████████████░░] 62%
 | Phase 02-generators-and-save P04 | 2 | 1 task | 1 file |
 | Phase 02-generators-and-save P05 | 5 | 1 task (human-verify) | 0 files |
 | Phase 03-upgrades-and-prestige P01 | 2 | 3 tasks (TDD) | 2 files |
+| Phase 03-upgrades-and-prestige P03 | 3 | 1 task | 1 file |
+| Phase 03-upgrades-and-prestige P02 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -85,6 +87,11 @@ Recent decisions affecting current work:
 - [03-01]: Prestige bonus applied in _recalculate_pps only (not _recalculate_multipliers) — avoids double-application (Pitfall 4 from RESEARCH.md)
 - [03-01]: prestige_reset calls _recalculate_pps at end — ensures pts_per_sec is consistent on return
 - [03-01]: UPGRADES defined before GameState at module level — required since GameState.upgrades_bought default_factory references len(UPGRADES)
+- [03-03]: Upgrade rows never hidden when bought — show [OWNED] in DIM to maintain constant frame height (avoids Pitfall 5 from RESEARCH.md)
+- [03-03]: Prestige trigger row always visible — BOLD when total_earned >= PRESTIGE_THRESHOLD, DIM otherwise (mirrors generator affordability convention)
+- [03-03]: Footer includes [P] Prestige hint explicitly alongside upgrade and generator hotkeys — full discoverability
+- [Phase 03-02]: PRESTIGE_HOTKEY defined in state.py for clean importability by any module
+- [Phase 03-02]: _recalculate_multipliers must precede _recalculate_pps in load() — gen_multiplier required before pps formula runs
 
 ### Roadmap Evolution
 
@@ -102,5 +109,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-21
-Stopped at: Completed 03-01-PLAN.md — Phase 3 Plan 1 TDD state layer: UpgradeDef/UPGRADES/prestige logic (45 tests, 67 total passing)
+Stopped at: Completed 03-03-PLAN.md — renderer UI with prestige stats, upgrade section, prestige trigger row (1 task, 1 file, 67 tests passing)
 Resume file: None
