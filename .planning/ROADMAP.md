@@ -110,9 +110,14 @@ Plans:
 
 ### Phase 6: Prestige Shop and Generator Tiers
 
-**Goal:** [To be planned]
+**Goal:** Players earn Prestige Points (PP) with each prestige reset and spend them in a persistent Prestige Shop on permanent upgrades that survive future resets. Additional generator tiers (Mine, Laboratory) extend the content ladder and give players meaningful targets to reach before prestiging.
 **Depends on:** Phase 5
-**Plans:** 0 plans
+**Requirements:** PSHOP-01, PSHOP-02, PSHOP-03, GEN-04, GEN-05
+**Plans:** 5 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 6 to break down)
+- [ ] 06-01-PLAN.md — state.py: PrestigeUpgradeDef, PRESTIGE_SHOP (3 entries), Mine+Laboratory generators, GameState PP fields, extended _recalculate_multipliers, prestige_reset PP award, effective_prestige_threshold() via TDD
+- [ ] 06-02-PLAN.md — save.py: extend schema for pp_balance, prestige_shop_bought, 5-generator backward-compat
+- [ ] 06-03-PLAN.md — game.py: prestige shop hotkey dispatch ('1','2','3'), effective prestige threshold, PP award notification
+- [ ] 06-04-PLAN.md — renderer.py: PP balance row, 5 generator rows, Prestige Shop section, updated prestige trigger and footer
+- [ ] 06-05-PLAN.md — human-verify Phase 6 end-to-end (PP economy, shop purchases, persistence, no regressions)
