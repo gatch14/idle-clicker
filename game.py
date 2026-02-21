@@ -10,7 +10,7 @@ import time
 import atexit
 import signal
 
-from state import (GameState, GENERATORS, UPGRADES, PRESTIGE_THRESHOLD, PRESTIGE_HOTKEY,
+from state import (GameState, GENERATORS, UPGRADES, ACHIEVEMENTS, PRESTIGE_THRESHOLD, PRESTIGE_HOTKEY,
                    generator_cost, _recalculate_pps, _recalculate_multipliers,
                    prestige_reset, prestige_bonus)
 from input import KBHit
@@ -72,6 +72,21 @@ def _handle_input(state: GameState, kb: KBHit) -> None:
                     break
 
 
+def _check_achievements(state: GameState) -> None:
+    """Check all non-unlocked achievements; notify on first new unlock this tick.
+
+    Skips already-unlocked entries (O(1) per unlocked achievement).
+    Only sets status_msg if not already showing — avoids clobbering active messages.
+    STATUS_DURATION * 4 gives ~4 seconds for achievement notifications (more significant than errors).
+    """
+    for i, ach in enumerate(ACHIEVEMENTS):
+        if not state.achievements_unlocked[i] and ach.condition(state):
+            state.achievements_unlocked[i] = True
+            if not state.status_msg:
+                state.status_msg = f'Achievement: {ach.name}!'
+                state.status_timer = STATUS_DURATION * 4
+
+
 def _game_loop(state: GameState, kb: KBHit) -> None:
     """Run until state.running is False."""
     last_tick = time.perf_counter()
@@ -98,6 +113,9 @@ def _game_loop(state: GameState, kb: KBHit) -> None:
                 state.status_timer -= 1
                 if state.status_timer == 0:
                     state.status_msg = ''
+
+            # Achievement check — after timer so cleared slot can receive notification same tick
+            _check_achievements(state)
 
             # --- Render ---
             renderer.render(state)
