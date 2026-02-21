@@ -48,7 +48,14 @@ Plans:
   4. Game state (points, generators owned) is automatically saved when the player exits
   5. Game state reloads automatically at next launch — player continues exactly where they left off
   6. Closing the game with Ctrl+C does not corrupt the save file
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — state.py extension: GeneratorDef, GENERATORS, generator_cost() via TDD, extended GameState
+- [ ] 02-02-PLAN.md — save.py: atomic JSON save/load with temp-file + os.replace()
+- [ ] 02-03-PLAN.md — renderer.py: generator rows with affordability highlight and dynamic content height
+- [ ] 02-04-PLAN.md — game.py: purchase handler, passive income tick, save on exit, load on start
+- [ ] 02-05-PLAN.md — human-verify Phase 2 end-to-end (generators, passive income, persistence)
 
 ### Phase 3: Upgrades and Prestige
 **Goal**: Players have meaningful strategic decisions (upgrades) and a long-term reset loop (prestige) that keeps the game worth replaying
@@ -79,6 +86,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Loop | 4/4 | Complete | 2026-02-20 |
-| 2. Generators and Save | 0/? | Not started | - |
+| 2. Generators and Save | 0/5 | Not started | - |
 | 3. Upgrades and Prestige | 0/? | Not started | - |
 | 4. Offline Progress | 0/? | Not started | - |
