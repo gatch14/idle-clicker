@@ -16,7 +16,7 @@
 ### Generators
 
 - [x] **GEN-01**: Multiple generator types exist, each with exponential cost and a distinct points/sec value
-- [ ] **GEN-02**: User can purchase a generator by pressing its hotkey when they have enough points
+- [x] **GEN-02**: User can purchase a generator by pressing its hotkey when they have enough points
 - [ ] **GEN-03**: Generators produce points automatically every game tick
 
 ### Upgrades
@@ -32,9 +32,9 @@
 
 ### Save / Load
 
-- [ ] **SAVE-01**: Game state is saved automatically when the player closes the game
-- [ ] **SAVE-02**: Game state loads automatically when the game starts
-- [ ] **SAVE-03**: Save file is written atomically (temp file → rename) to prevent JSON corruption
+- [x] **SAVE-01**: Game state is saved automatically when the player closes the game
+- [x] **SAVE-02**: Game state loads automatically when the game starts
+- [x] **SAVE-03**: Save file is written atomically (temp file → rename) to prevent JSON corruption
 
 ### Offline Progress
 
@@ -76,16 +76,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CORE-04 | Phase 1 | Complete (01-01) |
 | CORE-05 | Phase 1 | Complete |
 | GEN-01 | Phase 2 | Complete |
-| GEN-02 | Phase 2 | Pending |
+| GEN-02 | Phase 2 | Complete |
 | GEN-03 | Phase 2 | Pending |
 | UPG-01 | Phase 3 | Pending |
 | UPG-02 | Phase 3 | Pending |
 | PRES-01 | Phase 3 | Pending |
 | PRES-02 | Phase 3 | Pending |
 | PRES-03 | Phase 3 | Pending |
-| SAVE-01 | Phase 2 | Pending |
-| SAVE-02 | Phase 2 | Pending |
-| SAVE-03 | Phase 2 | Pending |
+| SAVE-01 | Phase 2 | Complete |
+| SAVE-02 | Phase 2 | Complete |
+| SAVE-03 | Phase 2 | Complete |
 | OFFL-01 | Phase 4 | Pending |
 | OFFL-02 | Phase 4 | Pending |
 

@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 2 of 4 (Generators and Save)
-Plan: 1 of 4 in current phase — COMPLETE
+Plan: 3 of 4 in current phase — COMPLETE
 Status: In progress
-Last activity: 2026-02-21 — Completed 02-01 generator data model + TDD (15 tests pass)
+Last activity: 2026-02-21 — Completed 02-03 renderer extended with generator shop, affordability highlight, dynamic height
 
-Progress: [█████░░░░░] 31%
+Progress: [██████░░░░] 37%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 4.4 min
-- Total execution time: 0.37 hours
+- Total plans completed: 6
+- Average duration: 3.8 min
+- Total execution time: 0.38 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-core-loop | 4 | 21 min | 5.25 min |
-| 02-generators-and-save | 1 | 2 min | 2 min |
+| 02-generators-and-save | 3 | 3 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: 4 min, 9 min, 3 min, 5 min, 2 min
+- Last 5 plans: 9 min, 3 min, 5 min, 2 min, 1 min
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -39,6 +39,8 @@ Progress: [█████░░░░░] 31%
 | Phase 01 P03 | 3 | 1 task | 1 file |
 | Phase 01 P04 | 5 | 2 tasks | 1 file |
 | Phase 02 P01 | 2 | 1 task (TDD) | 2 files |
+| Phase 02-generators-and-save P02 | 1 | 1 tasks | 1 files |
+| Phase 02-generators-and-save P03 | 1 | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -61,6 +63,13 @@ Recent decisions affecting current work:
 - [02-01]: GeneratorDef is a frozen dataclass — immutable config, safe to use as dict key if needed
 - [02-01]: GROWTH_RATE = 1.15 as module-level constant — single source of truth for cost scaling
 - [02-01]: int() truncation (not round()) for generator_cost — matches plan spec: int(10 * 1.15^1) = 11 not 12
+- [Phase 02-02]: os.replace() used instead of os.rename() — handles pre-existing destination on Windows without FileExistsError
+- [Phase 02-02]: mkstemp(dir=SAVE_PATH.parent) ensures temp file is on same filesystem as target, required for atomic os.replace()
+- [Phase 02-02]: pts_per_sec excluded from save; recalculated via _recalculate_pps() on load — never persisted as it is always derivable
+- [02-03]: BOLD/DIM for affordability (no color) — bold/dim is cross-platform, color requires knowing terminal color scheme
+- [02-03]: RESET appended to every styled row — prevents style bleed into adjacent rows and footer (RESEARCH.md Pitfall 3)
+- [02-03]: content_height = len(lines) not hardcoded — handles dynamic content correctly on resize (RESEARCH.md Pitfall 4)
+- [02-03]: Empty-string placeholder for status_line when no status_msg — keeps frame height stable, prevents layout jump
 
 ### Pending Todos
 
@@ -73,5 +82,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-21
-Stopped at: Completed 02-01-PLAN.md — generator data model TDD, 15 tests pass, state.py extended
+Stopped at: Completed 02-03-PLAN.md — renderer extended with generator shop, affordability highlight, dynamic content height
 Resume file: None
