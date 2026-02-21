@@ -9,34 +9,36 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 
 ## Current Position
 
-Phase: 1 of 4 (Core Loop) — COMPLETE
-Plan: 4 of 4 in current phase — COMPLETE
-Status: Phase 1 complete — ready for Phase 2
-Last activity: 2026-02-20 — Completed 01-04 game.py entry point + human-verify all 9 criteria passed
+Phase: 2 of 4 (Generators and Save)
+Plan: 1 of 4 in current phase — COMPLETE
+Status: In progress
+Last activity: 2026-02-21 — Completed 02-01 generator data model + TDD (15 tests pass)
 
-Progress: [████░░░░░░] 25%
+Progress: [█████░░░░░] 31%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 5.25 min
-- Total execution time: 0.35 hours
+- Total plans completed: 5
+- Average duration: 4.4 min
+- Total execution time: 0.37 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-core-loop | 4 | 21 min | 5.25 min |
+| 02-generators-and-save | 1 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 4 min, 9 min, 3 min, 5 min
+- Last 5 plans: 4 min, 9 min, 3 min, 5 min, 2 min
 - Trend: Stable
 
 *Updated after each plan completion*
 | Phase 01 P02 | 9 | 2 tasks | 2 files |
 | Phase 01 P03 | 3 | 1 task | 1 file |
 | Phase 01 P04 | 5 | 2 tasks | 1 file |
+| Phase 02 P01 | 2 | 1 task (TDD) | 2 files |
 
 ## Accumulated Context
 
@@ -56,6 +58,9 @@ Recent decisions affecting current work:
 - [01-03]: ERASE_DOWN appended after every frame — prevents ghost text on terminal resize (Pitfall 5 in RESEARCH.md)
 - [01-04]: Input drained before tick gate — SPACE clicks registered immediately on every loop iteration, not just render ticks
 - [01-04]: Triple cleanup registration (atexit + SIGINT + try/finally) — all exit paths covered, terminal always restored
+- [02-01]: GeneratorDef is a frozen dataclass — immutable config, safe to use as dict key if needed
+- [02-01]: GROWTH_RATE = 1.15 as module-level constant — single source of truth for cost scaling
+- [02-01]: int() truncation (not round()) for generator_cost — matches plan spec: int(10 * 1.15^1) = 11 not 12
 
 ### Pending Todos
 
@@ -67,6 +72,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-20
-Stopped at: Completed 01-04-PLAN.md — game.py entry point, fixed-tick game loop, human-verified working
+Last session: 2026-02-21
+Stopped at: Completed 02-01-PLAN.md — generator data model TDD, 15 tests pass, state.py extended
 Resume file: None

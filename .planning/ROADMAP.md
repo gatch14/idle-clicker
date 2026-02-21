@@ -86,6 +86,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Loop | 4/4 | Complete | 2026-02-20 |
-| 2. Generators and Save | 0/5 | Not started | - |
+| 2. Generators and Save | 1/5 | In Progress|  |
 | 3. Upgrades and Prestige | 0/? | Not started | - |
 | 4. Offline Progress | 0/? | Not started | - |
