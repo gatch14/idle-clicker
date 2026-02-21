@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 ## Current Position
 
 Phase: 5 of 6 (Achievements) — In Progress
-Plan: 1 of 3 in current phase — COMPLETE
-Status: Phase 5 Plan 01 complete — AchievementDef frozen dataclass, ACHIEVEMENTS tuple (7 entries), GameState.achievements_unlocked field; 21 TDD tests pass, 0 regressions
-Last activity: 2026-02-21 — Completed 05-01 TDD plan — AchievementDef + ACHIEVEMENTS + GameState.achievements_unlocked
+Plan: 2 of 3 in current phase — COMPLETE
+Status: Phase 5 Plan 02 complete — _check_achievements wired into tick gate, achievements_unlocked persisted with backward-compat padding, Achievements N/M counter in renderer stats block; 88 tests pass, 0 regressions
+Last activity: 2026-02-21 — Completed 05-02 — achievement wiring: game loop tick evaluation, save/load persistence, renderer counter display
 
 Progress: [██████████████] 75%
 
@@ -49,6 +49,7 @@ Progress: [██████████████] 75%
 | Phase 03-upgrades-and-prestige P02 | 2 | 2 tasks | 3 files |
 | Phase 03-upgrades-and-prestige P04 | 5 | 1 task (human-verify) | 1 file |
 | Phase 05-achievements P01 | 2 | 2 tasks | 2 files |
+| Phase 05-achievements P02 | 2 | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -99,6 +100,10 @@ Recent decisions affecting current work:
 - [Phase 05-achievements]: AchievementDef uses field(compare=False, hash=False) on condition — callable excluded from __eq__/__hash__ to avoid unhashable type errors on frozen dataclass
 - [Phase 05-achievements]: ACHIEVEMENTS defined before GameState — GameState.achievements_unlocked default_factory needs len(ACHIEVEMENTS) at class-definition time (same constraint as UPGRADES)
 - [Phase 05-achievements]: Lambda predicate bodies evaluated lazily — lambdas referencing GameState fields defined before GameState class are safe because GameState exists by first call time
+- [05-02]: STATUS_DURATION * 4 for achievement notifications — ~4 seconds, more prominent than standard 1s error messages
+- [05-02]: _check_achievements placed after status timer countdown — timer may clear old message in same tick, freeing slot for achievement notification
+- [05-02]: _sync_achievements on load does NOT set status_msg — prevents spurious notifications for already-met conditions
+- [05-02]: Backward-compat padding (raw_ach + [False]*n_ach)[:n_ach] — plain [:n_ach] does not pad short lists; handles saves with fewer achievements than current tuple
 
 ### Roadmap Evolution
 
@@ -116,5 +121,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-21
-Stopped at: Completed 05-01-PLAN.md — AchievementDef, ACHIEVEMENTS (7 entries), GameState.achievements_unlocked; TDD 21 tests pass (2 tasks, 2 files)
+Stopped at: Completed 05-02-PLAN.md — _check_achievements wired, save/load persistence, renderer counter; 88 tests pass (3 tasks, 3 files)
 Resume file: None

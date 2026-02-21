@@ -51,7 +51,7 @@
 ### Retention
 
 - **RETN-01**: Timer-based auto-save (every N minutes) in addition to exit save
-- **RETN-02**: Achievements system with unlock notifications
+- [x] **RETN-02**: Achievements system with unlock notifications
 
 ## Out of Scope
 
