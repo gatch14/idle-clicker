@@ -28,7 +28,7 @@ class TestGeneratorCost(unittest.TestCase):
         self.assertIsInstance(generator_cost(self.cursor, 3), int)
 
     def test_generators_tuple_has_three_entries(self):
-        self.assertEqual(len(GENERATORS), 3)
+        self.assertEqual(len(GENERATORS), 5)
 
     def test_generators_hotkeys_are_distinct(self):
         hotkeys = [g.hotkey for g in GENERATORS]
@@ -36,12 +36,12 @@ class TestGeneratorCost(unittest.TestCase):
 
     def test_generators_hotkeys_are_asd(self):
         hotkeys = [g.hotkey for g in GENERATORS]
-        self.assertEqual(hotkeys, ['a', 's', 'd'])
+        self.assertEqual(hotkeys, ['a', 's', 'd', 'e', 'f'])
 
 class TestGameStateDefaults(unittest.TestCase):
     def test_owned_defaults_to_three_zeros(self):
         s = GameState()
-        self.assertEqual(s.owned, [0, 0, 0])
+        self.assertEqual(s.owned, [0, 0, 0, 0, 0])
 
     def test_owned_not_shared_between_instances(self):
         s1 = GameState()
