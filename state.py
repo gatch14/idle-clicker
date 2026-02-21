@@ -12,10 +12,14 @@ class GeneratorDef:
 
 GROWTH_RATE = 1.15
 
+# GENERATORS must be defined BEFORE GameState so len(GENERATORS) is available
+# for the owned default_factory.
 GENERATORS: tuple = (
-    GeneratorDef(name='Cursor',  hotkey='a', base_cost=10,   pps=0.1),
-    GeneratorDef(name='Granny',  hotkey='s', base_cost=100,  pps=0.5),
-    GeneratorDef(name='Factory', hotkey='d', base_cost=1100, pps=4.0),
+    GeneratorDef(name='Cursor',     hotkey='a', base_cost=10,     pps=0.1),
+    GeneratorDef(name='Granny',     hotkey='s', base_cost=100,    pps=0.5),
+    GeneratorDef(name='Factory',    hotkey='d', base_cost=1100,   pps=4.0),
+    GeneratorDef(name='Mine',       hotkey='e', base_cost=12000,  pps=47.0),
+    GeneratorDef(name='Laboratory', hotkey='f', base_cost=130000, pps=260.0),
 )
 
 
@@ -78,12 +82,32 @@ ACHIEVEMENTS: tuple = (
 )
 
 
+# PrestigeUpgradeDef and PRESTIGE_SHOP must be defined BEFORE GameState because
+# GameState.prestige_shop_bought default_factory uses len(PRESTIGE_SHOP).
+@dataclass(frozen=True)
+class PrestigeUpgradeDef:
+    id: str
+    name: str
+    hotkey: str
+    cost: int           # cost in Prestige Points (PP)
+    description: str
+    kind: str           # 'click' | 'gen' | 'threshold'
+    factor: float
+
+
+PRESTIGE_SHOP: tuple = (
+    PrestigeUpgradeDef('pp_click_1',   'Iron Will',   '1', cost=1, description='+100% click (permanent)', kind='click',     factor=2.0),
+    PrestigeUpgradeDef('pp_gen_1',     'Streamlined', '2', cost=2, description='+50% gen (permanent)',    kind='gen',       factor=1.5),
+    PrestigeUpgradeDef('pp_threshold', 'Experienced', '3', cost=3, description='-25% prestige threshold', kind='threshold', factor=0.75),
+)
+
+
 @dataclass
 class GameState:
     points: int = 0
     pts_per_sec: float = 0.0
     running: bool = True
-    owned: list = field(default_factory=lambda: [0, 0, 0])
+    owned: list = field(default_factory=lambda: [0] * len(GENERATORS))
     status_msg: str = ''
     status_timer: int = 0
     # Phase 3 fields
@@ -94,13 +118,18 @@ class GameState:
     total_earned: int = 0
     # Phase 5 fields
     achievements_unlocked: list = field(default_factory=lambda: [False] * len(ACHIEVEMENTS))
+    # Phase 6 fields
+    pp_balance: int = 0
+    prestige_shop_bought: list = field(default_factory=lambda: [False] * len(PRESTIGE_SHOP))
 
 
 def _recalculate_multipliers(state: GameState) -> None:
-    """Recompute click_multiplier and gen_multiplier from upgrades_bought.
+    """Recompute click_multiplier and gen_multiplier from upgrades_bought and prestige_shop_bought.
 
-    Uses multiplicative stacking: each bought upgrade multiplies the running
-    product by its factor. Call after any upgrade purchase.
+    Uses multiplicative stacking: each bought upgrade or shop item multiplies the
+    running product by its factor. PRESTIGE_SHOP 'click' and 'gen' effects are
+    folded here — single source of truth, no double-application.
+    Call after any upgrade purchase or prestige shop purchase.
     """
     click_mult: float = 1.0
     gen_mult: float = 1.0
@@ -110,6 +139,13 @@ def _recalculate_multipliers(state: GameState) -> None:
                 click_mult *= upg.factor
             elif upg.kind == 'gen':
                 gen_mult *= upg.factor
+    # Fold prestige shop 'click' and 'gen' effects into the same multipliers
+    for pshop, bought in zip(PRESTIGE_SHOP, state.prestige_shop_bought):
+        if bought:
+            if pshop.kind == 'click':
+                click_mult *= pshop.factor
+            elif pshop.kind == 'gen':
+                gen_mult *= pshop.factor
     state.click_multiplier = int(click_mult)
     state.gen_multiplier = gen_mult
 
@@ -138,13 +174,16 @@ def prestige_bonus(prestige_count: int) -> float:
 
 
 def prestige_reset(state: GameState) -> None:
-    """Perform a prestige reset: increment prestige_count and zero run-state.
+    """Perform a prestige reset: award PP, increment prestige_count and zero run-state.
 
-    prestige_count is NOT reset — it was just incremented and is permanent.
+    pp_balance is incremented FIRST (before any zeroing) — PP is permanent meta-currency.
+    pp_balance and prestige_shop_bought are NOT zeroed — they persist across resets.
     Calls _recalculate_pps internally so pts_per_sec is consistent on return.
     """
+    # Award PP before zeroing run-state (permanent meta-currency)
+    state.pp_balance += 1
     state.prestige_count += 1
-    # Zero all run-state fields
+    # Zero all run-state fields (pp_balance and prestige_shop_bought intentionally excluded)
     state.points = 0
     state.total_earned = 0
     state.owned = [0] * len(GENERATORS)
@@ -157,3 +196,15 @@ def prestige_reset(state: GameState) -> None:
     # Recalculate pps — with all owned=0 this will be 0.0, but the call
     # ensures the prestige bonus is properly factored in if generators exist.
     _recalculate_pps(state)
+
+
+def effective_prestige_threshold(state: GameState) -> int:
+    """Return the effective prestige threshold considering 'Experienced' shop upgrade.
+
+    Returns int(PRESTIGE_THRESHOLD * factor) if the 'threshold' kind upgrade is
+    bought, otherwise returns PRESTIGE_THRESHOLD unchanged. Result is always int.
+    """
+    idx = next((i for i, p in enumerate(PRESTIGE_SHOP) if p.kind == 'threshold'), None)
+    if idx is not None and state.prestige_shop_bought[idx]:
+        return int(PRESTIGE_THRESHOLD * PRESTIGE_SHOP[idx].factor)
+    return PRESTIGE_THRESHOLD

@@ -217,10 +217,11 @@ class TestPrestige(unittest.TestCase):
         self.assertEqual(s.total_earned, 0)
 
     def test_prestige_reset_zeroes_owned(self):
+        from state import GENERATORS
         s = GameState()
-        s.owned = [3, 2, 1]
+        s.owned = [3, 2, 1, 0, 0]
         prestige_reset(s)
-        self.assertEqual(s.owned, [0, 0, 0])
+        self.assertEqual(s.owned, [0] * len(GENERATORS))
 
     def test_prestige_reset_resets_upgrades_bought(self):
         s = GameState()
