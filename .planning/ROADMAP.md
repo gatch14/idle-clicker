@@ -67,7 +67,13 @@ Plans:
   3. Player can trigger a prestige reset once their total earned points cross the threshold
   4. After prestige, production starts faster than the first run due to the permanent bonus multiplier
   5. Current prestige count and active bonus multiplier are visible in the UI at all times
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — UpgradeDef, UPGRADES, GameState Phase 3 fields, _recalculate_multipliers, prestige_reset via TDD
+- [ ] 03-02-PLAN.md — game.py upgrade/prestige handlers + total_earned tracking; save.py backward-compat schema
+- [ ] 03-03-PLAN.md — renderer.py prestige stats row, upgrade section, prestige trigger row
+- [ ] 03-04-PLAN.md — human-verify Phase 3 end-to-end (upgrades, prestige loop, UI, persistence)
 
 ### Phase 4: Offline Progress
 **Goal**: Players who return after an absence are rewarded with points they earned while away, creating a reason to come back
@@ -89,3 +95,21 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Generators and Save | 5/5 | Complete   | 2026-02-21 |
 | 3. Upgrades and Prestige | 0/? | Not started | - |
 | 4. Offline Progress | 0/? | Not started | - |
+
+### Phase 5: Achievements
+
+**Goal:** [To be planned]
+**Depends on:** Phase 4
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 5 to break down)
+
+### Phase 6: Prestige Shop and Generator Tiers
+
+**Goal:** [To be planned]
+**Depends on:** Phase 5
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 6 to break down)
