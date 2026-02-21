@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-20)
 
 **Core value:** Chaque session doit donner envie de revenir — la progression visible (points/sec, upgrades, prestige) crée la boucle addictive.
-**Current focus:** Phase 3 - Upgrades and Prestige
+**Current focus:** Phase 4 - Offline Progress
 
 ## Current Position
 
-Phase: 3 of 6 (Upgrades and Prestige) — IN PROGRESS
-Plan: 3 of 4 in current phase — COMPLETE
-Status: Phase 3 Plan 3 complete — renderer extended with prestige stats, upgrade section (BOLD/DIM affordability), and prestige trigger row; frame height stable at 28 lines
-Last activity: 2026-02-21 — Completed 03-03 renderer UI — prestige stats, upgrade section, prestige trigger row with stable frame height
+Phase: 3 of 6 (Upgrades and Prestige) — COMPLETE
+Plan: 4 of 4 in current phase — COMPLETE
+Status: Phase 3 complete — human play-test approved all 5 success criteria; passive income fractional accumulator bug fix applied (commit 1b6a02c)
+Last activity: 2026-02-21 — Completed 03-04 human-verify — all Phase 3 success criteria confirmed, passive income bug fixed
 
-Progress: [█████████████░] 69%
+Progress: [██████████████] 75%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 10
 - Average duration: 3.0 min
-- Total execution time: 0.45 hours
+- Total execution time: 0.50 hours
 
 **By Phase:**
 
@@ -29,7 +29,7 @@ Progress: [█████████████░] 69%
 |-------|-------|-------|----------|
 | 01-core-loop | 4 | 21 min | 5.25 min |
 | 02-generators-and-save | 4 | 5 min | 1.25 min |
-| 03-upgrades-and-prestige | 3 | 7 min | 2.33 min |
+| 03-upgrades-and-prestige | 4 | 12 min | 3.0 min |
 
 **Recent Trend:**
 - Last 5 plans: 2 min, 1 min, 2 min, 2 min, 3 min
@@ -47,6 +47,7 @@ Progress: [█████████████░] 69%
 | Phase 03-upgrades-and-prestige P01 | 2 | 3 tasks (TDD) | 2 files |
 | Phase 03-upgrades-and-prestige P03 | 3 | 1 task | 1 file |
 | Phase 03-upgrades-and-prestige P02 | 2 | 2 tasks | 3 files |
+| Phase 03-upgrades-and-prestige P04 | 5 | 1 task (human-verify) | 1 file |
 
 ## Accumulated Context
 
@@ -92,6 +93,8 @@ Recent decisions affecting current work:
 - [03-03]: Footer includes [P] Prestige hint explicitly alongside upgrade and generator hotkeys — full discoverability
 - [Phase 03-02]: PRESTIGE_HOTKEY defined in state.py for clean importability by any module
 - [Phase 03-02]: _recalculate_multipliers must precede _recalculate_pps in load() — gen_multiplier required before pps formula runs
+- [03-04]: int(pps * TICK_INTERVAL) truncation replaced with fractional accumulator in game.py — prevents silent zeroing of passive income at low pps values (e.g. 0.10 pps * 0.05s = 0.005, previously truncated to 0)
+- [03-04]: PRESTIGE_THRESHOLD = 1,000,000 confirmed by play-test — no balance adjustment needed
 
 ### Roadmap Evolution
 
@@ -104,10 +107,10 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 3]: Prestige game balance (time-to-prestige target: 5-10 min) requires playtesting — cost curve constants cannot be tuned by research alone
+None.
 
 ## Session Continuity
 
 Last session: 2026-02-21
-Stopped at: Completed 03-03-PLAN.md — renderer UI with prestige stats, upgrade section, prestige trigger row (1 task, 1 file, 67 tests passing)
+Stopped at: Completed 03-04-PLAN.md — human-verify Phase 3 end-to-end; all 5 success criteria approved; passive income bug fixed (1 task, 1 file)
 Resume file: None
