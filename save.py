@@ -1,7 +1,8 @@
 """save.py — Atomic JSON persistence for idle clicker game state.
 
 save(state): write points + owned + prestige_count + upgrades_bought + total_earned
-             + achievements_unlocked to savegame.json using temp-file + os.replace().
+             + achievements_unlocked + pp_balance + prestige_shop_bought to
+             savegame.json using temp-file + os.replace().
 load():       read savegame.json; return fresh GameState() if absent or corrupted.
 
 Persisted fields:
@@ -11,6 +12,8 @@ Persisted fields:
   upgrades_bought      — list of booleans, one per upgrade (Phase 3)
   total_earned         — cumulative points earned this prestige run (Phase 3)
   achievements_unlocked — list of booleans, one per achievement (Phase 5)
+  pp_balance           — prestige point balance (Phase 6)
+  prestige_shop_bought  — list of booleans, one per prestige shop item (Phase 6)
 
 Derived fields intentionally NOT saved:
   pts_per_sec     — derived from owned + gen_multiplier + prestige_count; recalculated on load
@@ -25,7 +28,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from state import (GameState, GENERATORS, UPGRADES, ACHIEVEMENTS,
+from state import (GameState, GENERATORS, UPGRADES, ACHIEVEMENTS, PRESTIGE_SHOP,
                    _recalculate_pps, _recalculate_multipliers)
 
 SAVE_PATH = Path(__file__).parent / 'savegame.json'
@@ -44,6 +47,8 @@ def save(state: GameState) -> None:
         'upgrades_bought': state.upgrades_bought,
         'total_earned': state.total_earned,
         'achievements_unlocked': state.achievements_unlocked,
+        'pp_balance': state.pp_balance,
+        'prestige_shop_bought': list(state.prestige_shop_bought),
     }
     payload = json.dumps(data, indent=2)
 
@@ -96,8 +101,11 @@ def load() -> GameState:
         n = len(GENERATORS)
         n_upgs = len(UPGRADES)
         n_ach = len(ACHIEVEMENTS)
+        n_pshop = len(PRESTIGE_SHOP)
         raw_ach = [bool(x) for x in data.get('achievements_unlocked', [])]
         achievements_unlocked = (raw_ach + [False] * n_ach)[:n_ach]
+        raw_pshop = [bool(x) for x in data.get('prestige_shop_bought', [])]
+        prestige_shop_bought = (raw_pshop + [False] * n_pshop)[:n_pshop]
         state = GameState(
             points=int(data.get('points', 0)),
             owned=[int(x) for x in data.get('owned', [0] * n)][:n],
@@ -105,6 +113,8 @@ def load() -> GameState:
             upgrades_bought=[bool(x) for x in data.get('upgrades_bought', [False] * n_upgs)][:n_upgs],
             total_earned=int(data.get('total_earned', 0)),
             achievements_unlocked=achievements_unlocked,
+            pp_balance=int(data.get('pp_balance', 0)),
+            prestige_shop_bought=prestige_shop_bought,
         )
         _recalculate_multipliers(state)   # MUST be before _recalculate_pps
         _recalculate_pps(state)           # depends on gen_multiplier set above
