@@ -4,8 +4,8 @@ import os
 import ctypes
 
 from utils import format_number
-from state import (GameState, GENERATORS, UPGRADES,
-                   PRESTIGE_THRESHOLD, generator_cost, prestige_bonus)
+from state import (GameState, GENERATORS, UPGRADES, PRESTIGE_SHOP,
+                   generator_cost, prestige_bonus, effective_prestige_threshold)
 
 # ANSI escape sequences
 HIDE_CURSOR = '\x1b[?25l'   # hide cursor during rendering
@@ -64,6 +64,9 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
     ach_total = len(state.achievements_unlocked)
     line_achievements = f'Achievements: {ach_count}/{ach_total}'.center(cols)
 
+    # --- PP balance row (Phase 6: always visible even at 0) ---
+    line_pp = f'PP: {state.pp_balance}'.center(cols)
+
     # --- Generator rows ---
     gen_header = 'Generators:'.center(cols)
     gen_rows = []
@@ -87,9 +90,10 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
         upg_rows.append(row)
 
     # --- Prestige trigger row (PRES-03: always visible) ---
-    prestige_available = state.total_earned >= PRESTIGE_THRESHOLD
+    eff_threshold = effective_prestige_threshold(state)
+    prestige_available = state.total_earned >= eff_threshold
     pres_style = BOLD if prestige_available else DIM
-    pres_row = pres_style + f'  [P] Prestige  (need {format_number(PRESTIGE_THRESHOLD)} earned)' + RESET
+    pres_row = pres_style + f'  [P] Prestige  (need {format_number(eff_threshold)} earned)' + RESET
 
     # --- Status message (brief "Not enough points" etc.) ---
     status_line = state.status_msg.center(cols) if state.status_msg else ''
@@ -105,6 +109,7 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
         line_pps,
         line_prestige,        # PRES-03
         line_achievements,    # RETN-02: always visible, shows N/M count
+        line_pp,              # Phase 6: PP balance row (always visible)
         '',
         gen_header,
         *gen_rows,
