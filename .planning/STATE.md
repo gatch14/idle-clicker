@@ -2,10 +2,10 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-20)
+See: .planning/PROJECT.md (updated 2026-02-22)
 
 **Core value:** Chaque session doit donner envie de revenir — la progression visible (points/sec, upgrades, prestige) crée la boucle addictive.
-**Current focus:** PROJECT COMPLETE — All 6 phases finished
+**Current focus:** v1.0 MVP archived — planning next milestone
 
 ## Current Position
 
