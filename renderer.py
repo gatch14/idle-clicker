@@ -89,6 +89,19 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
             row = style + f'  [{upg.hotkey.upper()}] {upg.name:<16}  Cost:{format_number(upg.cost):>8}  x{upg.factor:.0f} {upg.kind}' + RESET
         upg_rows.append(row)
 
+    # --- Prestige Shop section (Phase 6: 3 rows, always shown, [OWNED] when bought) ---
+    pshop_header = 'Prestige Shop (PP):'.center(cols)
+    pshop_rows = []
+    for i, pshop in enumerate(PRESTIGE_SHOP):
+        bought = state.prestige_shop_bought[i]
+        if bought:
+            row = DIM + f'  [{pshop.hotkey}] {pshop.name:<14}  [OWNED]' + RESET
+        else:
+            affordable = state.pp_balance >= pshop.cost
+            style = BOLD if affordable else DIM
+            row = style + f'  [{pshop.hotkey}] {pshop.name:<14}  Cost:{pshop.cost}PP  {pshop.description}' + RESET
+        pshop_rows.append(row)
+
     # --- Prestige trigger row (PRES-03: always visible) ---
     eff_threshold = effective_prestige_threshold(state)
     prestige_available = state.total_earned >= eff_threshold
@@ -101,7 +114,8 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
     # --- Footer ---
     upg_hints = '  '.join(f'[{u.hotkey.upper()}] {u.name}' for u in UPGRADES)
     gen_hints = '  '.join(f'[{g.hotkey.upper()}] Buy {g.name}' for g in GENERATORS)
-    footer = f'[SPACE] Click  [Q] Quit  [P] Prestige  |  {gen_hints}  |  {upg_hints}'.center(cols)
+    pshop_hints = '  '.join(f'[{p.hotkey}] {p.name}' for p in PRESTIGE_SHOP)
+    footer = f'[SPACE] Click  [Q] Quit  [P] Prestige  |  {gen_hints}  |  {upg_hints}  |  {pshop_hints}'.center(cols)
 
     # --- Assemble lines list (for dynamic height calculation) ---
     lines = [
@@ -116,6 +130,9 @@ def _build_frame(state: GameState, cols: int, rows: int) -> str:
         '',
         upg_header,           # UPG-01, UPG-02
         *upg_rows,
+        '',                   # blank separator before prestige shop
+        pshop_header,         # Phase 6: Prestige Shop header
+        *pshop_rows,          # Phase 6: 3 shop rows
         pres_row,             # PRES-01 trigger hint
         status_line if status_line else '',   # height-stable placeholder
         '',
