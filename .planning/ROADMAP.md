@@ -113,7 +113,7 @@ Plans:
 **Goal:** Players earn Prestige Points (PP) with each prestige reset and spend them in a persistent Prestige Shop on permanent upgrades that survive future resets. Additional generator tiers (Mine, Laboratory) extend the content ladder and give players meaningful targets to reach before prestiging.
 **Depends on:** Phase 5
 **Requirements:** PSHOP-01, PSHOP-02, PSHOP-03, GEN-04, GEN-05
-**Plans:** 5 plans
+**Plans:** 3/5 plans executed
 
 Plans:
 - [ ] 06-01-PLAN.md — state.py: PrestigeUpgradeDef, PRESTIGE_SHOP (3 entries), Mine+Laboratory generators, GameState PP fields, extended _recalculate_multipliers, prestige_reset PP award, effective_prestige_threshold() via TDD

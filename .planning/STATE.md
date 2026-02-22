@@ -9,10 +9,10 @@ See: .planning/PROJECT.md (updated 2026-02-20)
 
 ## Current Position
 
-Phase: 5 of 6 (Achievements) — COMPLETE
-Plan: 3 of 3 in current phase — COMPLETE
-Status: Phase 5 Plan 03 complete — human play-test verified achievement counter visible from frame 0, First Click notification fires on first SPACE, achievements persist across exit/relaunch, zero visual regressions; RETN-02 satisfied
-Last activity: 2026-02-21 — Completed 05-03 — human verification of full Phase 5 achievement system (2 tasks, 0 files changed)
+Phase: 6 of 6 (Prestige Shop and Generator Tiers) — In Progress
+Plan: 3 of 5 in current phase — COMPLETE (06-03 done)
+Status: Phase 6 Plan 03 complete — game.py wired with prestige shop dispatch, effective_prestige_threshold, and '+1 PP' prestige message; 116 tests pass
+Last activity: 2026-02-22 — Completed 06-03 — game.py prestige shop dispatch and effective threshold wired (1 task, 1 file changed)
 
 Progress: [████████████████] 83%
 
@@ -51,6 +51,8 @@ Progress: [████████████████] 83%
 | Phase 05-achievements P01 | 2 | 2 tasks | 2 files |
 | Phase 05-achievements P02 | 2 | 3 tasks | 3 files |
 | Phase 05-achievements P03 | 5 | 2 tasks (human-verify) | 0 files |
+| Phase 06-prestige-shop-and-generator-tiers P03 | 1 | 1 tasks | 1 files |
+| Phase 06 P02 | 2 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -105,6 +107,12 @@ Recent decisions affecting current work:
 - [05-02]: _check_achievements placed after status timer countdown — timer may clear old message in same tick, freeing slot for achievement notification
 - [05-02]: _sync_achievements on load does NOT set status_msg — prevents spurious notifications for already-met conditions
 - [05-02]: Backward-compat padding (raw_ach + [False]*n_ach)[:n_ach] — plain [:n_ach] does not pad short lists; handles saves with fewer achievements than current tuple
+- [Phase 06-03]: PRESTIGE_THRESHOLD removed from game.py import — effective_prestige_threshold replaces all raw threshold comparisons
+- [Phase 06-03]: _recalculate_multipliers called after prestige_reset in game.py — shop effects (which survive reset) must be re-applied to restored state
+- [Phase 06-03]: No additional generator hotkey code needed in game.py — GENERATORS tuple extended in 06-01, existing loop handles all 5 generators
+- [Phase 06-02]: PRESTIGE_SHOP added to save.py imports for n_pshop = len(PRESTIGE_SHOP) in backward-compat load
+- [Phase 06-02]: prestige_shop_bought uses same slice-pad pattern as achievements_unlocked — (raw_pshop + [False]*n_pshop)[:n_pshop]
+- [Phase 06-02]: pp_balance and prestige_shop_bought are permanent meta-currency — explicitly NOT in 'Derived fields NOT saved' comment block
 
 ### Roadmap Evolution
 
@@ -121,6 +129,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-21
-Stopped at: Completed 05-03-PLAN.md — Phase 5 human verification complete, RETN-02 satisfied; Phase 5 fully done, ready for Phase 6
+Last session: 2026-02-22
+Stopped at: Completed 06-03-PLAN.md — game.py prestige shop dispatch and effective threshold wired; ready for 06-04 renderer
 Resume file: None
