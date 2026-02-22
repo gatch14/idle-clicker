@@ -92,9 +92,11 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Loop | 4/4 | Complete | 2026-02-20 |
-| 2. Generators and Save | 5/5 | Complete   | 2026-02-21 |
-| 3. Upgrades and Prestige | 4/4 | Complete   | 2026-02-21 |
+| 2. Generators and Save | 5/5 | Complete | 2026-02-21 |
+| 3. Upgrades and Prestige | 4/4 | Complete | 2026-02-21 |
 | 4. Offline Progress | 0/? | Not started | - |
+| 5. Achievements | 3/3 | Complete | 2026-02-21 |
+| 6. Prestige Shop and Generator Tiers | 5/5 | Complete | 2026-02-22 |
 
 ### Phase 5: Achievements
 
@@ -113,11 +115,11 @@ Plans:
 **Goal:** Players earn Prestige Points (PP) with each prestige reset and spend them in a persistent Prestige Shop on permanent upgrades that survive future resets. Additional generator tiers (Mine, Laboratory) extend the content ladder and give players meaningful targets to reach before prestiging.
 **Depends on:** Phase 5
 **Requirements:** PSHOP-01, PSHOP-02, PSHOP-03, GEN-04, GEN-05
-**Plans:** 4/5 plans executed
+**Plans:** 5/5 plans executed — COMPLETE (2026-02-22)
 
 Plans:
-- [ ] 06-01-PLAN.md — state.py: PrestigeUpgradeDef, PRESTIGE_SHOP (3 entries), Mine+Laboratory generators, GameState PP fields, extended _recalculate_multipliers, prestige_reset PP award, effective_prestige_threshold() via TDD
-- [ ] 06-02-PLAN.md — save.py: extend schema for pp_balance, prestige_shop_bought, 5-generator backward-compat
-- [ ] 06-03-PLAN.md — game.py: prestige shop hotkey dispatch ('1','2','3'), effective prestige threshold, PP award notification
-- [ ] 06-04-PLAN.md — renderer.py: PP balance row, 5 generator rows, Prestige Shop section, updated prestige trigger and footer
-- [ ] 06-05-PLAN.md — human-verify Phase 6 end-to-end (PP economy, shop purchases, persistence, no regressions)
+- [x] 06-01-PLAN.md — state.py: PrestigeUpgradeDef, PRESTIGE_SHOP (3 entries), Mine+Laboratory generators, GameState PP fields, extended _recalculate_multipliers, prestige_reset PP award, effective_prestige_threshold() via TDD
+- [x] 06-02-PLAN.md — save.py: extend schema for pp_balance, prestige_shop_bought, 5-generator backward-compat
+- [x] 06-03-PLAN.md — game.py: prestige shop hotkey dispatch ('1','2','3'), effective prestige threshold, PP award notification
+- [x] 06-04-PLAN.md — renderer.py: PP balance row, 5 generator rows, Prestige Shop section, updated prestige trigger and footer
+- [x] 06-05-PLAN.md — human-verify Phase 6 end-to-end (PP economy, shop purchases, persistence, no regressions)

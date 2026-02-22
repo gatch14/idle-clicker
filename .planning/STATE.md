@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-20)
 
 **Core value:** Chaque session doit donner envie de revenir — la progression visible (points/sec, upgrades, prestige) crée la boucle addictive.
-**Current focus:** Phase 6 - Prestige Shop and Generator Tiers
+**Current focus:** PROJECT COMPLETE — All 6 phases finished
 
 ## Current Position
 
-Phase: 6 of 6 (Prestige Shop and Generator Tiers) — In Progress
-Plan: 4 of 5 in current phase — COMPLETE (06-04 done)
-Status: Phase 6 Plan 04 complete — renderer.py updated with PP balance row, 5 generator rows, prestige shop section (3 items), effective_prestige_threshold display, and updated footer hints; 116 tests pass
-Last activity: 2026-02-22 — Completed 06-04 — renderer.py Phase 6 UI update (2 tasks, 1 file changed)
+Phase: 6 of 6 (Prestige Shop and Generator Tiers) — COMPLETE
+Plan: 5 of 5 in current phase — COMPLETE (06-05 done)
+Status: Phase 6 Plan 05 complete — human play-test verified all 7 Phase 6 success criteria; PP economy, prestige shop, Mine/Laboratory generators, persistence all confirmed; PROJECT COMPLETE
+Last activity: 2026-02-22 — Completed 06-05 — human verification plan (2 tasks, 0 files changed)
 
-Progress: [████████████████] 83%
+Progress: [████████████████████] 100%
 
 ## Performance Metrics
 
@@ -54,6 +54,7 @@ Progress: [████████████████] 83%
 | Phase 06-prestige-shop-and-generator-tiers P03 | 1 | 1 tasks | 1 files |
 | Phase 06 P02 | 2 | 1 tasks | 1 files |
 | Phase 06-prestige-shop-and-generator-tiers P04 | 3 | 2 tasks | 1 files |
+| Phase 06-prestige-shop-and-generator-tiers P05 | 3 | 2 tasks (human-verify) | 0 files |
 
 ## Accumulated Context
 
@@ -117,6 +118,7 @@ Recent decisions affecting current work:
 - [06-04]: PRESTIGE_THRESHOLD removed from renderer import — effective_prestige_threshold() is the sole source for threshold display in renderer
 - [06-04]: Prestige shop rows always rendered (stable frame height) — same convention as upgrades showing [OWNED] when bought
 - [06-04]: top_pad=0 accepted for 27-line frame in 24-row terminal — content-first, no truncation per RESEARCH.md Pitfall 4
+- [06-05]: PP showing 0 after prestige was correct behavior — user spent 1 PP on Iron Will immediately after prestiging, confirmed by human play-test
 
 ### Roadmap Evolution
 
@@ -134,5 +136,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-22
-Stopped at: Completed 06-04-PLAN.md — renderer.py Phase 6 UI update complete; ready for 06-05 human verification
+Stopped at: Completed 06-05-PLAN.md — human verification approved; all 7 Phase 6 criteria confirmed; PROJECT COMPLETE
 Resume file: None

@@ -18,6 +18,8 @@
 - [x] **GEN-01**: Multiple generator types exist, each with exponential cost and a distinct points/sec value
 - [x] **GEN-02**: User can purchase a generator by pressing its hotkey when they have enough points
 - [x] **GEN-03**: Generators produce points automatically every game tick
+- [x] **GEN-04**: Mine generator tier available (cost 12,000 pts, 47.0 pps) with [E] hotkey
+- [x] **GEN-05**: Laboratory generator tier available (cost 130,000 pts, 260.0 pps) with [F] hotkey
 
 ### Upgrades
 
@@ -52,6 +54,12 @@
 
 - **RETN-01**: Timer-based auto-save (every N minutes) in addition to exit save
 - [x] **RETN-02**: Achievements system with unlock notifications
+
+### Prestige Shop
+
+- [x] **PSHOP-01**: User earns 1 Prestige Point (PP) per prestige reset; PP balance persists across resets
+- [x] **PSHOP-02**: User can purchase permanent prestige upgrades (Iron Will, Streamlined, Experienced) using PP; effects apply immediately and survive future resets
+- [x] **PSHOP-03**: PP balance and prestige shop ownership state persist across game save/load
 
 ## Out of Scope
 
@@ -88,12 +96,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SAVE-03 | Phase 2 | Complete |
 | OFFL-01 | Phase 4 | Pending |
 | OFFL-02 | Phase 4 | Pending |
+| RETN-02 | Phase 5 | Complete |
+| GEN-04 | Phase 6 | Complete |
+| GEN-05 | Phase 6 | Complete |
+| PSHOP-01 | Phase 6 | Complete |
+| PSHOP-02 | Phase 6 | Complete |
+| PSHOP-03 | Phase 6 | Complete |
 
 **Coverage:**
-- v1 requirements: 18 total
-- Mapped to phases: 18
+- v1 requirements: 23 total (18 original + 5 Phase 6)
+- Mapped to phases: 23
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-02-20*
-*Last updated: 2026-02-21 after 03-03 completion (PRES-03 done; UPG-01/02 UI done; PRES-01/02 game loop pending 03-02)*
+*Last updated: 2026-02-22 after 06-05 completion (PSHOP-01/02/03, GEN-04/05 all verified by human play-test)*
