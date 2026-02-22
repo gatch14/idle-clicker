@@ -10,9 +10,10 @@ import time
 import atexit
 import signal
 
-from state import (GameState, GENERATORS, UPGRADES, ACHIEVEMENTS, PRESTIGE_THRESHOLD, PRESTIGE_HOTKEY,
+from state import (GameState, GENERATORS, UPGRADES, ACHIEVEMENTS, PRESTIGE_HOTKEY,
+                   PRESTIGE_SHOP,
                    generator_cost, _recalculate_pps, _recalculate_multipliers,
-                   prestige_reset, prestige_bonus)
+                   prestige_reset, prestige_bonus, effective_prestige_threshold)
 from input import KBHit
 from save import save, load
 from utils import format_number
@@ -33,12 +34,15 @@ def _handle_input(state: GameState, kb: KBHit) -> None:
         elif ch in ('q', 'Q'):
             state.running = False
         elif ch == PRESTIGE_HOTKEY:
-            if state.total_earned >= PRESTIGE_THRESHOLD:
+            threshold = effective_prestige_threshold(state)
+            if state.total_earned >= threshold:
                 prestige_reset(state)
-                state.status_msg = f'Prestige! Bonus: x{prestige_bonus(state.prestige_count):.2f}'
+                _recalculate_multipliers(state)   # re-apply prestige shop effects after reset
+                _recalculate_pps(state)
+                state.status_msg = f'Prestige! +1 PP  Bonus: x{prestige_bonus(state.prestige_count):.2f}'
                 state.status_timer = STATUS_DURATION * 3
             else:
-                needed = PRESTIGE_THRESHOLD - state.total_earned
+                needed = threshold - state.total_earned
                 state.status_msg = f'Need {format_number(needed)} more pts to prestige'
                 state.status_timer = STATUS_DURATION
         else:
@@ -68,6 +72,23 @@ def _handle_input(state: GameState, kb: KBHit) -> None:
                         _recalculate_pps(state)
                     else:
                         state.status_msg = 'Not enough points'
+                        state.status_timer = STATUS_DURATION
+                    break
+            # Prestige shop hotkey dispatch (hotkeys '1','2','3')
+            for i, pshop in enumerate(PRESTIGE_SHOP):
+                if ch == pshop.hotkey:
+                    if state.prestige_shop_bought[i]:
+                        state.status_msg = 'Already owned'
+                        state.status_timer = STATUS_DURATION
+                    elif state.pp_balance >= pshop.cost:
+                        state.pp_balance -= pshop.cost
+                        state.prestige_shop_bought[i] = True
+                        _recalculate_multipliers(state)
+                        _recalculate_pps(state)
+                        state.status_msg = f'Unlocked: {pshop.name}!'
+                        state.status_timer = STATUS_DURATION * 2
+                    else:
+                        state.status_msg = f'Need {pshop.cost} PP'
                         state.status_timer = STATUS_DURATION
                     break
 
